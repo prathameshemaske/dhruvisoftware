@@ -7,78 +7,78 @@ const processSteps = [
   {
     step: "01",
     title: "Discover",
-    icon: <Compass className="h-5 w-5" />,
-    summary: "Clear analysis of your business goals, user needs, and technical requirements.",
+    icon: <Compass className="h-4 w-4" />,
+    summary: "Map your business goals, operational bottlenecks, and existing systems before writing code.",
     details: [
-      "Operational workflow & requirement discussions",
-      "Existing system & tool review",
-      "Project timeline & goal alignment",
+      "Stakeholder workflow and pain-point interviews",
+      "Existing database, spreadsheet, and API inventory",
+      "Scope, timeline, and milestone alignment",
     ],
   },
   {
     step: "02",
     title: "Define",
-    icon: <Flag className="h-5 w-5" />,
-    summary: "Converting your business requirements into a clear scope, system architecture, and development plan.",
+    icon: <Flag className="h-4 w-4" />,
+    summary: "Convert requirements into a clear feature scope, relational schema, and release plan.",
     details: [
-      "Feature list & acceptance criteria",
-      "System & database architecture planning",
-      "Milestone schedule & release roadmap",
+      "Prioritized feature breakdown and acceptance criteria",
+      "PostgreSQL schema and API contract planning",
+      "Sprint milestones and staging schedule",
     ],
   },
   {
     step: "03",
     title: "Design",
-    icon: <Layout className="h-5 w-5" />,
-    summary: "Creating intuitive user interface screens, wireframes, and clickable design prototypes.",
+    icon: <Layout className="h-4 w-4" />,
+    summary: "Design accessible screen layouts, user flows, and interactive prototypes for early validation.",
     details: [
-      "Screen layouts & user flow maps",
-      "Figma visual design system",
-      "Interactive click-through prototype review",
+      "Screen wireframes and role-specific navigation flows",
+      "Figma UI components and accessible contrast standards",
+      "Stakeholder walkthrough before engineering starts",
     ],
   },
   {
     step: "04",
     title: "Engineer",
-    icon: <Code2 className="h-5 w-5" />,
-    summary: "Writing clean, reliable code using modern Next.js, Node.js, TypeScript, and React frameworks.",
+    icon: <Code2 className="h-4 w-4" />,
+    summary: "Build clean, modular TypeScript code across Next.js, Node.js, React Native, and PostgreSQL.",
     details: [
-      "Regular milestone development sprints",
-      "Continuous code reviews & repository updates",
-      "Staging preview links for client review",
+      "Iterative development sprints in your Git repository",
+      "Strict TypeScript checks and peer code reviews",
+      "Live staging preview URLs for ongoing review",
     ],
   },
   {
     step: "05",
     title: "Test",
-    icon: <ShieldCheck className="h-5 w-5" />,
-    summary: "Thorough quality assurance and testing to ensure application security, speed, and reliability.",
+    icon: <ShieldCheck className="h-4 w-4" />,
+    summary: "Verify functional edge cases, role permissions, mobile responsiveness, and page performance.",
     details: [
-      "Functional feature & integration testing",
-      "Security & access permission checks",
-      "Performance & device responsiveness testing",
+      "End-to-end feature and integration validation",
+      "Role-based access and input sanitization checks",
+      "Cross-browser and mobile device testing",
     ],
   },
   {
     step: "06",
     title: "Launch",
-    icon: <Rocket className="h-5 w-5" />,
-    summary: "Smooth deployment to cloud hosting environments with live monitoring.",
+    icon: <Rocket className="h-4 w-4" />,
+    summary: "Deploy smoothly to production cloud infrastructure with backups, DNS, and monitoring.",
     details: [
-      "Production cloud server configuration",
-      "Data verification & domain setup",
-      "Live logging & uptime monitoring setup",
+      "Production cloud and database configuration",
+      "Zero-downtime cutover and store release packaging",
+      "Error logging, backups, and handoff documentation",
     ],
   },
   {
     step: "07",
     title: "Evolve",
-    icon: <Cpu className="h-5 w-5" />,
-    summary: "Ongoing maintenance, feature additions, user feedback updates, and support.",
+    icon: <Cpu className="h-4 w-4" />,
+    summary: "Support live users with security patches, performance tuning, and prioritized enhancements.",
     details: [
-      "Post-launch feedback review",
-      "Future feature enhancements",
-      "Ongoing maintenance & technical support",
+      "Real-user feedback review after launch",
+      "Scheduled dependency and security updates",
+      "Incremental Phase-2 features as usage grows",
     ],
   },
 ];
@@ -87,73 +87,73 @@ export function ProcessSection() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-b border-slate-200 relative overflow-hidden">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-mono">
-            <span>Our 7-Step Process</span>
-          </div>
+    <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        <div className="max-w-2xl space-y-2.5">
+          <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
+            Delivery Methodology
+          </p>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            How We Build Software
+            Our 7-Step Software Development Process
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            A clear, transparent process to guide your project from initial idea to launch and beyond.
+            A structured, predictable delivery cadence from initial discovery to production launch and ongoing care.
           </p>
         </div>
 
-        {/* Desktop/Tablet Step Selector Tabs */}
-        <div className="hidden md:flex justify-between items-center border-b border-slate-200 pb-4 overflow-x-auto">
+        {/* Accessible Responsive Step Selector (Visible on Mobile & Desktop) */}
+        <div className="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Development process phases">
           {processSteps.map((item, idx) => (
             <button
               key={item.step}
+              type="button"
+              role="tab"
+              aria-selected={activeStep === idx}
               onClick={() => setActiveStep(idx)}
-              className={`flex flex-col items-center space-y-2 px-3 py-2 rounded-lg transition-all ${
+              className={`flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap border transition-colors ${
                 activeStep === idx
-                  ? "text-sky-600 font-bold scale-105"
-                  : "text-slate-500 hover:text-slate-800"
+                  ? "bg-sky-700 text-white border-sky-700"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }`}
             >
-              <span
-                className={`h-8 w-8 rounded-full flex items-center justify-center text-xs font-mono font-bold transition-all ${
-                  activeStep === idx
-                    ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                    : "bg-slate-100 border border-slate-200 text-slate-600"
-                }`}
-              >
-                {item.step}
-              </span>
-              <span className="text-xs">{item.title}</span>
+              <span className="font-mono">{item.step}</span>
+              <span>{item.title}</span>
             </button>
           ))}
         </div>
 
-        {/* Step Detail Card */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-10 shadow-lg">
+        {/* Step Detail Panel */}
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-5 space-y-3">
               <div className="flex items-center space-x-3">
-                <span className="text-3xl font-extrabold font-mono text-sky-600">
+                <span className="text-2xl font-extrabold font-mono text-sky-700">
                   {processSteps[activeStep].step}
                 </span>
-                <div className="p-2.5 rounded-lg bg-sky-100 text-sky-700 border border-sky-200">
+                <div className="p-2 rounded-lg bg-sky-100 text-sky-800 border border-sky-200">
                   {processSteps[activeStep].icon}
                 </div>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900">{processSteps[activeStep].title} Phase</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{processSteps[activeStep].summary}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                {processSteps[activeStep].title} Phase
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                {processSteps[activeStep].summary}
+              </p>
             </div>
 
-            <div className="lg:col-span-8 bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <h4 className="text-xs font-mono text-sky-600 uppercase tracking-wider font-semibold">Phase Deliverables & Activities</h4>
-              <div className="space-y-3">
+            <div className="lg:col-span-7 bg-white rounded-xl p-6 border border-slate-200 space-y-3">
+              <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
+                Key Activities &amp; Deliverables
+              </p>
+              <ul className="space-y-2.5">
                 {processSteps[activeStep].details.map((detail, idx) => (
-                  <div key={idx} className="flex items-start space-x-3 text-xs sm:text-sm text-slate-700">
-                    <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
                     <span>{detail}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>

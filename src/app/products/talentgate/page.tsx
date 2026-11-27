@@ -1,73 +1,92 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Kanban, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Kanban } from "lucide-react";
 import { TalentgateDashboardMockup } from "@/components/UiMockups";
 import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { productsData } from "@/data/productsData";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const talentgateData = productsData.find((p) => p.id === "talentgate")!;
 
-export const metadata = {
-  title: "Talentgate | AI-Powered Recruitment Management Suite (Launching Soon)",
+export const metadata = buildMetadata({
+  title: "Talentgate | Recruitment & Applicant Tracking Suite (Launching Soon)",
   description:
-    "Talentgate is an AI recruitment platform currently in development by Dhruvi Software Solutions. Streamline candidate tracking and hiring pipelines. Launching soon.",
-};
+    "Talentgate is Dhruvi Software Solutions' upcoming recruitment platform for visual candidate pipelines, structured resume indexing, and collaborative hiring scorecards.",
+  path: "/products/talentgate",
+});
 
-const talentgateSchema = {
+const talentgateSchema: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Talentgate",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web-based",
+  url: `${SITE_URL}/products/talentgate`,
   description: talentgateData.fullDescription,
   author: {
     "@type": "Organization",
-    name: "Dhruvi Software Solutions",
-    url: "https://dhruvisoftwaresolutions.com",
+    name: SITE_NAME,
+    url: SITE_URL,
   },
 };
 
 export default function TalentgatePage() {
   return (
-    <div className="py-6 sm:py-12 bg-slate-50 min-h-screen space-y-12 sm:space-y-16">
+    <div className="py-10 sm:py-14 bg-slate-50 min-h-screen">
       <JsonLd data={talentgateSchema} />
 
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Breadcrumb */}
-        <nav className="text-xs font-mono text-slate-500 flex items-center space-x-2">
-          <Link href="/" className="hover:text-sky-600">Home</Link>
-          <span>/</span>
-          <Link href="/products" className="hover:text-sky-600">Products</Link>
-          <span>/</span>
-          <span className="text-indigo-700 font-semibold">Talentgate</span>
-        </nav>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Products", href: "/products" },
+            { name: "Talentgate", href: "/products/talentgate" },
+          ]}
+        />
 
-        {/* Hero Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold">
-              <Sparkles className="h-3.5 w-3.5 text-amber-600" />
-              <span>Launching Soon · In Active Engineering</span>
+          <div className="lg:col-span-6 space-y-5">
+            <div className="p-3 rounded-xl bg-white border border-slate-200 w-fit">
+              <Image
+                src="/talentgate-card-header.png"
+                alt="Talentgate official product brand lockup"
+                width={430}
+                height={175}
+                className="h-auto w-72 sm:w-80 object-contain"
+              />
             </div>
+            <span className="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+              In Development · Launching Soon
+            </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Talentgate — AI Recruitment & Talent Suite
+              Talentgate — Recruitment &amp; Applicant Tracking Suite
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
-              {talentgateData.description}
+            <p className="text-base text-slate-700 leading-relaxed">
+              {talentgateData.fullDescription}
             </p>
-            <div className="p-4 rounded-xl bg-white border border-amber-200 shadow-sm space-y-2">
-              <div className="text-xs font-mono font-bold text-amber-800 uppercase tracking-wider">Product Status: Launching Soon</div>
+            <div className="p-4 rounded-xl bg-white border border-amber-200 space-y-1.5">
+              <div className="text-xs font-bold text-amber-800 uppercase tracking-wider">
+                Product Status: Launching Soon
+              </div>
               <p className="text-xs text-slate-600">
-                Talentgate is undergoing final quality assurance and security testing. Stay tuned for official public launch announcements.
+                Talentgate is undergoing pre-launch QA and security verification. Request early notification when public onboarding opens.
               </p>
             </div>
-            <div className="flex items-center space-x-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/contact?product=talentgate"
-                className="inline-flex items-center px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition-colors shadow-md shadow-sky-600/20 group"
+                className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors"
               >
                 <span>Notify Me When Talentgate Launches</span>
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+              <Link
+                href="/work/recruitment-platform-scaling"
+                className="inline-flex items-center px-5 py-3.5 rounded-lg text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-colors"
+              >
+                <span>Read Architecture Case Study</span>
               </Link>
             </div>
           </div>
@@ -77,21 +96,26 @@ export default function TalentgatePage() {
           </div>
         </div>
 
-        {/* Capabilities Grid */}
-        <div className="space-y-8 pt-8 border-t border-slate-200">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Upcoming Platform Capabilities</h2>
-            <p className="text-xs sm:text-sm text-slate-600">Streamlining applicant screening, interview evaluation, and hiring pipeline analytics.</p>
+        <div className="space-y-6 pt-8 border-t border-slate-200">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Planned Platform Capabilities
+            </h2>
+            <p className="text-sm text-slate-600">
+              Built to simplify candidate screening, structured interview evaluation, and pipeline visibility.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {talentgateData.keyCapabilities.map((cap, i) => (
-              <div key={i} className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div className="p-2.5 rounded-lg bg-indigo-100 text-indigo-700 border border-indigo-200 w-fit">
+              <div key={i} className="p-6 rounded-xl bg-white border border-slate-200 space-y-3">
+                <div className="p-2 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 w-fit">
                   <Kanban className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900">{cap.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{cap.description}</p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {cap.description}
+                </p>
               </div>
             ))}
           </div>

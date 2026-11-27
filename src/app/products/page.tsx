@@ -1,47 +1,55 @@
 import React from "react";
 import Link from "next/link";
 import { productsData } from "@/data/productsData";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { NeojanDashboardMockup, TalentgateDashboardMockup } from "@/components/UiMockups";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Software Products | Neojan & Talentgate",
   description:
-    "Explore our software products: Neojan (Business Operations Platform) and Talentgate (Recruitment Suite). Created and operated by Dhruvi Software Solutions.",
-};
+    "Explore Neojan (live HRMS, payroll, and task management platform) and Talentgate (upcoming recruitment suite)—designed and operated in-house by Dhruvi Software Solutions.",
+  path: "/products",
+});
 
 export default function ProductsPage() {
   return (
-    <div className="py-6 sm:py-12 bg-slate-50 min-h-screen">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-16">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-            <span>Built & Owned by Dhruvi Software Solutions</span>
-          </div>
+    <div className="py-10 sm:py-14 bg-slate-50 min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Products", href: "/products" }]} />
+
+        <div className="max-w-3xl space-y-3">
+          <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
+            Built &amp; Owned by Dhruvi Software Solutions
+          </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             Our Software Products
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            In addition to custom software development for clients, we design and operate our own software products. Neojan and Talentgate demonstrate our focus on practical user experience and solid software architecture.
+            Alongside custom client software engineering, we design and operate our own software platforms: Neojan (live at neojan.com) and Talentgate (in pre-launch QA).
           </p>
         </div>
 
-        {/* Products List */}
-        <div className="space-y-16">
+        <div className="space-y-12">
           {productsData.map((product) => (
             <div
               key={product.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl space-y-8"
+              className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs space-y-8"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6 space-y-6">
-                  <div className="flex items-center space-x-3">
-                    <span className="px-3 py-1 rounded-full text-xs font-mono bg-sky-50 text-sky-700 border border-sky-200">
+                <div className="lg:col-span-6 space-y-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-semibold border ${
+                        product.id === "neojan"
+                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                          : "bg-amber-50 text-amber-800 border-amber-200"
+                      }`}
+                    >
                       {product.badge}
                     </span>
-                    <span className="text-xs font-mono text-slate-500">{product.category}</span>
+                    <span className="text-xs font-medium text-slate-600">{product.category}</span>
                   </div>
 
                   <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900">
@@ -50,29 +58,39 @@ export default function ProductsPage() {
                   <p className="text-sm sm:text-base font-semibold text-sky-700">
                     {product.tagline}
                   </p>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {product.fullDescription}
+                  </p>
 
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{product.fullDescription}</p>
-
-                  <div className="space-y-2">
-                    <h4 className="text-xs font-mono text-sky-700 uppercase tracking-wider font-semibold">Key Capabilities</h4>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {product.keyCapabilities.map((cap, i) => (
-                        <div key={i} className="flex items-start space-x-2 text-xs text-slate-700">
-                          <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
-                          <span>{cap.title}</span>
-                        </div>
-                      ))}
-                    </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {product.keyCapabilities.map((cap, i) => (
+                      <div key={i} className="flex items-start space-x-2 text-xs text-slate-700">
+                        <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                        <span>{cap.title}</span>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap gap-3">
                     <Link
                       href={`/products/${product.slug}`}
-                      className="inline-flex items-center px-6 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition-colors shadow-md shadow-sky-600/20 group"
+                      className="inline-flex items-center px-5 py-3 rounded-lg text-xs sm:text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors group"
                     >
-                      <span>Dedicated {product.name} Page & Specs</span>
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      <span>View {product.name} Architecture &amp; Specs</span>
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
+
+                    {product.externalUrl && (
+                      <a
+                        href={product.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center px-5 py-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-300 transition-colors"
+                      >
+                        <span>Visit neojan.com</span>
+                        <ExternalLink className="ml-2 h-4 w-4 text-sky-700" />
+                      </a>
+                    )}
                   </div>
                 </div>
 

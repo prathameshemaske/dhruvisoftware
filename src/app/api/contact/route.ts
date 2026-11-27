@@ -1,19 +1,65 @@
 import { NextResponse } from "next/server";
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeText(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLength);
+}
+
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, company, email, phone, projectType, budget, timeline, description } = body;
-
-    if (!name || !email || !description) {
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== "object") {
       return NextResponse.json(
-        { success: false, message: "Missing required fields (name, email, description)." },
+        { success: false, message: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
+
+    // Honeypot check: silently reject automated bot submissions without polluting sheets
+    const honeypot = sanitizeText(body.website, 200);
+    if (honeypot.length > 0) {
+      return NextResponse.json({
+        success: true,
+        message: "Inquiry received.",
+      });
+    }
+
+    const name = sanitizeText(body.name, 120);
+    const company = sanitizeText(body.company, 120);
+    const email = sanitizeText(body.email, 180);
+    const phone = sanitizeText(body.phone, 40);
+    const projectType = sanitizeText(body.projectType, 120) || "Custom Software Development";
+    const description = sanitizeText(body.description, 5000);
+
+    if (name.length < 2) {
+      return NextResponse.json(
+        { success: false, message: "Please provide your full name (at least 2 characters)." },
+        { status: 400 }
+      );
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      return NextResponse.json(
+        { success: false, message: "Please provide a valid work email address." },
+        { status: 400 }
+      );
+    }
+
+    if (description.length < 15) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Please provide a brief overview of your requirements (at least 15 characters).",
+        },
         { status: 400 }
       );
     }
 
     const submittedAt = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
-    const recipientEmail = "prathameshmaske007@gmail.com";
+    const recipientEmail =
+      process.env.CONTACT_RECIPIENT_EMAIL || "prathameshmaske007@gmail.com";
 
     // Structured multi-line inquiry report block matching website form fields exactly
     const inquiryDetails = [
@@ -33,27 +79,24 @@ export async function POST(request: Request) {
     ].join("\n");
 
     const googleFormActionUrl =
+      process.env.GOOGLE_FORM_ACTION_URL ||
       "https://docs.google.com/forms/d/e/1FAIpQLSfYQbVfznBQFMQgZD16RzTuBqCF3ZjUEBu2DpwIcQq4FUcEYw/formResponse";
+    const googleFormViewUrl = googleFormActionUrl.replace(/\/formResponse$/, "/viewform");
 
     let submittedToGoogle = false;
 
     try {
-      // 1. Fetch form token (fbzx) from viewform HTML for clean session validation
-      const viewRes = await fetch(
-        "https://docs.google.com/forms/d/e/1FAIpQLSfYQbVfznBQFMQgZD16RzTuBqCF3ZjUEBu2DpwIcQq4FUcEYw/viewform",
-        {
-          headers: {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-          },
-          cache: "no-store",
-        }
-      );
+      const viewRes = await fetch(googleFormViewUrl, {
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+        },
+        cache: "no-store",
+      });
 
       const htmlText = await viewRes.text();
       const fbzxMatch = htmlText.match(/name="fbzx"\s+value="(-?\d+)"/);
       const fbzxToken = fbzxMatch ? fbzxMatch[1] : "";
 
-      // 2. Build form urlencoded payload for entry.1500870667
       const params = new URLSearchParams();
       params.append("entry.1500870667", inquiryDetails);
       params.append("fvv", "1");
@@ -62,7 +105,6 @@ export async function POST(request: Request) {
         params.append("fbzx", fbzxToken);
       }
 
-      // 3. Post to Google Form response endpoint
       const gfRes = await fetch(googleFormActionUrl, {
         method: "POST",
         headers: {
@@ -72,7 +114,6 @@ export async function POST(request: Request) {
         body: params.toString(),
       });
 
-      console.log("Google Form Submit Status:", gfRes.status);
       if (gfRes.ok || gfRes.status === 200 || gfRes.status === 302) {
         submittedToGoogle = true;
       }
@@ -80,7 +121,8 @@ export async function POST(request: Request) {
       console.error("Google Form submission error:", err);
     }
 
-    // Also attempt FormSubmit as secondary fallback channel
+    let submittedToFormSubmit = false;
+
     try {
       const payload = {
         _subject: `[Dhruvi Software] New Project Inquiry from ${name}`,
@@ -92,13 +134,11 @@ export async function POST(request: Request) {
         "Client Email": email,
         "Phone / WhatsApp": phone || "N/A",
         "Project Type": projectType,
-        "Estimated Budget": budget || "N/A",
-        "Timeline": timeline || "N/A",
         "Project Overview": description,
         "Submitted At": submittedAt,
       };
 
-      fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
+      const fsRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -107,15 +147,30 @@ export async function POST(request: Request) {
           Referer: "https://www.dhruvisoftwaresolutions.com/",
         },
         body: JSON.stringify(payload),
-      }).catch((e) => console.error("FormSubmit background dispatch error:", e));
-    } catch (e) {
-      console.error("Secondary dispatch error:", e);
+      });
+
+      if (fsRes.ok) {
+        submittedToFormSubmit = true;
+      }
+    } catch (err) {
+      console.error("FormSubmit dispatch error:", err);
+    }
+
+    if (!submittedToGoogle && !submittedToFormSubmit) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Unable to deliver your inquiry at the moment. Please try again shortly.",
+        },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({
       success: true,
-      message: "Project inquiry recorded successfully in Google Form & Sheet.",
-      provider: submittedToGoogle ? "Google Form" : "Dispatched",
+      message: "Project inquiry recorded successfully.",
+      provider: submittedToGoogle ? "Google Form" : "Email Relay",
     });
   } catch (error) {
     console.error("Error processing contact form:", error);

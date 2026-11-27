@@ -1,229 +1,385 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Clock, Mail, Send, Sparkles } from "lucide-react";
-import { companyData } from "@/data/companyData";
+import { AlertCircle, CheckCircle2, Clock, Globe, Lock, Send } from "lucide-react";
+import { trackConversionEvent } from "@/lib/analytics";
 
-export function ProjectPlannerForm() {
+interface ProjectPlannerFormProps {
+  showHeader?: boolean;
+  defaultProjectType?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function ProjectPlannerForm({
+  showHeader = true,
+  defaultProjectType = "Custom Software Development",
+}: ProjectPlannerFormProps) {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [inquiryStarted, setInquiryStarted] = useState(false);
 
   const initialFormState = {
     name: "",
     company: "",
     email: "",
     phone: "",
-    projectType: "Custom Software Development",
-    budget: "$10,000 - $25,000",
-    timeline: "1 - 2 Months",
+    projectType: defaultProjectType,
     description: "",
+    website: "",
   };
 
   const [formData, setFormData] = useState(initialFormState);
 
+  const handleFieldFocus = () => {
+    if (!inquiryStarted) {
+      setInquiryStarted(true);
+      trackConversionEvent({
+        event: "project_inquiry_start",
+        location: showHeader ? "homepage" : "contact_page",
+      });
+    }
+  };
+
   const handleResetForm = () => {
     setFormData(initialFormState);
+    setErrorMessage(null);
     setFormSubmitted(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedDesc = formData.description.trim();
+
+    if (trimmedName.length < 2) {
+      setErrorMessage("Please enter your full name (at least 2 characters).");
+      return;
+    }
+
+    if (!EMAIL_REGEX.test(trimmedEmail)) {
+      setErrorMessage("Please enter a valid work email address.");
+      return;
+    }
+
+    if (trimmedDesc.length < 15) {
+      setErrorMessage(
+        "Please share a short overview of your project requirements (at least 15 characters)."
+      );
+      return;
+    }
+
     setLoading(true);
+    setErrorMessage(null);
+
     try {
-      await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          name: trimmedName,
+          email: trimmedEmail,
+          company: formData.company.trim(),
+          phone: formData.phone.trim(),
+          description: trimmedDesc,
+        }),
       });
-    } catch (err) {
-      console.error("Failed to post inquiry:", err);
+
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!response.ok || !result?.success) {
+        const msg =
+          result?.message ||
+          "We could not record your inquiry right now. Please check your details and try again.";
+        setErrorMessage(msg);
+        trackConversionEvent({
+          event: "project_inquiry_error",
+          projectType: formData.projectType,
+        });
+        return;
+      }
+
+      setFormSubmitted(true);
+      trackConversionEvent({
+        event: "project_inquiry_submit",
+        projectType: formData.projectType,
+      });
+    } catch {
+      setErrorMessage(
+        "A network error occurred while sending your inquiry. Please verify your connection and try again."
+      );
+      trackConversionEvent({
+        event: "project_inquiry_error",
+        projectType: formData.projectType,
+      });
     } finally {
       setLoading(false);
-      setFormSubmitted(true);
     }
   };
 
   return (
-    <section id="project-planner" className="py-16 sm:py-24 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-mono">
-            <span>Start Your Project</span>
+    <section id="project-planner" className="py-16 sm:py-20 bg-slate-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        {showHeader && (
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
+              Start Your Project
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Discuss Your Software Requirements
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Share what you are building, modernizing, or automating. Our engineering team reviews every brief personally and replies with practical architecture options and next steps.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Have a Project or Software Need?
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Tell us about what you want to build, update, or automate. Our team will review your message and reply with practical recommendations and clear next steps.
-          </p>
-        </div>
+        )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Direct Contact Info & SLA Assurances */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Practical Consultation Details */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-lg">
-              <h3 className="text-xl font-bold text-slate-900">Why Start a Conversation With Us?</h3>
-              
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
+              <h3 className="text-xl font-bold text-slate-900">
+                What Happens After You Submit
+              </h3>
+
               <div className="space-y-4 text-xs sm:text-sm text-slate-600">
                 <div className="flex items-start space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-sky-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-5 w-5 text-sky-700 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-900 block font-semibold">Direct Technical Leadership Access</strong>
-                    <span>You'll speak directly with senior product architects, not high-pressure sales reps.</span>
+                    <strong className="text-slate-900 block font-semibold">
+                      Direct Engineering Review
+                    </strong>
+                    <span>
+                      Your brief is reviewed by engineers who build production web, mobile, and SaaS systems—not a scripted sales desk.
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-sky-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-5 w-5 text-sky-700 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-900 block font-semibold">Rapid SLA Technical Response</strong>
-                    <span>We evaluate project feasibility, tech stack recommendations, and scope frameworks promptly.</span>
+                    <strong className="text-slate-900 block font-semibold">
+                      Clear Scope &amp; Stack Guidance
+                    </strong>
+                    <span>
+                      We evaluate core workflows, suggest a realistic milestone plan, and confirm technical fit candidly.
+                    </span>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3">
-                  <CheckCircle2 className="h-5 w-5 text-sky-600 shrink-0 mt-0.5" />
+                  <Lock className="h-5 w-5 text-sky-700 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-slate-900 block font-semibold">Strict NDA & IP Privacy</strong>
-                    <span>Your product concept, business workflow, and data privacy are protected from Day 1.</span>
+                    <strong className="text-slate-900 block font-semibold">
+                      Confidentiality &amp; 100% IP Ownership
+                    </strong>
+                    <span>
+                      Mutual NDA available prior to detailed technical discovery, with full source code ownership on every engagement.
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-slate-100 pt-6 space-y-3 font-mono text-xs text-slate-600">
-                <div className="flex items-center space-x-3">
-                  <Mail className="h-4 w-4 text-sky-600" />
-                  <span className="font-semibold text-slate-800">Coming soon..!</span>
+              <div className="border-t border-slate-200 pt-5 space-y-2.5 text-xs text-slate-700">
+                <div className="flex items-center space-x-2.5">
+                  <Clock className="h-4 w-4 text-sky-700 shrink-0" />
+                  <span>Typical response: within 1–2 business days (Mon–Fri)</span>
                 </div>
-                <div className="flex items-center space-x-3 text-slate-500">
-                  <Clock className="h-4 w-4 text-sky-600" />
-                  <span>Mon - Fri: Technical Team Online</span>
+                <div className="flex items-center space-x-2.5">
+                  <Globe className="h-4 w-4 text-sky-700 shrink-0" />
+                  <span>Based in Maharashtra, India · Collaborating across US, UK, EU, UAE &amp; APAC</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Multi-Step Interactive Form */}
+          {/* Right Column: Accessible Inquiry Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               {formSubmitted ? (
-                <div className="text-center py-12 space-y-4">
-                  <div className="h-16 w-16 rounded-full bg-sky-50 text-sky-600 border border-sky-200 mx-auto flex items-center justify-center">
-                    <Sparkles className="h-8 w-8" />
+                <div className="text-center py-10 space-y-4" role="status" aria-live="polite">
+                  <div className="h-14 w-14 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 mx-auto flex items-center justify-center">
+                    <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-mono font-bold">
-                    We Will Serve You ASAP — Currently in Development Phase
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900">Project Inquiry Received!</h3>
+                  <h3 className="text-2xl font-bold text-slate-900">
+                    Project Inquiry Received
+                  </h3>
                   <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-sky-700">{formData.name}</strong>. We will serve you ASAP! Currently, we are in the Development phase, and our team will review your inquiry promptly.
+                    Thank you, <strong className="text-slate-900">{formData.name}</strong>. Your inquiry for{" "}
+                    <strong className="text-slate-900">{formData.projectType}</strong> has been recorded. Our engineering team will review your requirements and respond within 1–2 business days.
                   </p>
                   <button
+                    type="button"
                     onClick={handleResetForm}
-                    className="mt-4 px-6 py-2.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition-colors"
+                    className="mt-2 px-5 py-2.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 transition-colors"
                   >
                     Submit Another Inquiry
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs sm:text-sm flex items-start gap-2.5"
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  {/* Honeypot anti-spam field */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website-url">Website</label>
+                    <input
+                      id="website-url"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {/* Name */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-700 font-semibold">Your Full Name *</label>
+                      <label htmlFor="full-name" className="block text-xs text-slate-700 font-semibold">
+                        Your Full Name *
+                      </label>
                       <input
+                        id="full-name"
+                        name="name"
                         type="text"
                         required
+                        maxLength={120}
                         placeholder="Enter your full name"
                         value={formData.name}
+                        onFocus={handleFieldFocus}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
                       />
                     </div>
 
-                    {/* Company */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-700 font-semibold">Company / Organization</label>
+                      <label htmlFor="company-name" className="block text-xs text-slate-700 font-semibold">
+                        Company / Organization
+                      </label>
                       <input
+                        id="company-name"
+                        name="company"
                         type="text"
+                        maxLength={120}
                         placeholder="Enter your company or organization name"
                         value={formData.company}
+                        onFocus={handleFieldFocus}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
                       />
                     </div>
 
-                    {/* Email */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-700 font-semibold">Work Email Address *</label>
+                      <label htmlFor="work-email" className="block text-xs text-slate-700 font-semibold">
+                        Work Email Address *
+                      </label>
                       <input
+                        id="work-email"
+                        name="email"
                         type="email"
                         required
+                        maxLength={180}
                         placeholder="Enter your work email address"
                         value={formData.email}
+                        onFocus={handleFieldFocus}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
                       />
                     </div>
 
-                    {/* Phone */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-700 font-semibold">Phone / WhatsApp</label>
+                      <label htmlFor="phone-number" className="block text-xs text-slate-700 font-semibold">
+                        Phone / WhatsApp (Optional)
+                      </label>
                       <input
+                        id="phone-number"
+                        name="phone"
                         type="tel"
-                        placeholder="Enter your phone or WhatsApp number"
+                        maxLength={40}
+                        placeholder="Include country code if outside India"
                         value={formData.phone}
+                        onFocus={handleFieldFocus}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
                       />
                     </div>
                   </div>
 
-                  {/* Project Type Selection */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-700 font-semibold">Project Type *</label>
+                    <label htmlFor="project-type" className="block text-xs text-slate-700 font-semibold">
+                      Project Type *
+                    </label>
                     <select
+                      id="project-type"
+                      name="projectType"
                       value={formData.projectType}
+                      onFocus={handleFieldFocus}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
                     >
                       <option value="Custom Software Development">Custom Software Development</option>
-                      <option value="SaaS Product Engineering">SaaS Product Engineering</option>
+                      <option value="Mobile App Development">Mobile App Development (React Native)</option>
                       <option value="Web Application Development">Web Application Development</option>
-                      <option value="Mobile App Development">Mobile App Development</option>
+                      <option value="SaaS Product Development">SaaS Product Development</option>
                       <option value="MVP Development">MVP Development</option>
-                      <option value="Enterprise Software Platform">Enterprise Software Platform</option>
-                      <option value="Legacy Software Modernization">Legacy Software Modernization</option>
-                      <option value="API & System Integration">API & System Integration</option>
+                      <option value="Enterprise Software Development">Enterprise Software Development</option>
+                      <option value="Software Modernization">Legacy Software Modernization</option>
+                      <option value="API & System Integration">API &amp; System Integration</option>
+                      <option value="Talentgate Early Access / Product Inquiry">
+                        Talentgate / Neojan Product Inquiry
+                      </option>
                     </select>
                   </div>
 
-                  {/* Description */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-700 font-semibold">Project Overview & Objectives *</label>
+                    <label htmlFor="project-description" className="block text-xs text-slate-700 font-semibold">
+                      Project Overview &amp; Objectives *
+                    </label>
                     <textarea
+                      id="project-description"
+                      name="description"
                       required
                       rows={4}
-                      placeholder="Enter your project overview, business problem to solve, or key requirements..."
+                      maxLength={5000}
+                      placeholder="Describe what you want to build, key workflows, target users, or systems you need to integrate..."
                       value={formData.description}
+                      onFocus={handleFieldFocus}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-500 focus:bg-white transition-colors"
-                    ></textarea>
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-sky-700 focus:bg-white transition-colors"
+                    />
                   </div>
 
-                  {/* Submit Button */}
+                  <p className="text-[11px] text-slate-500">
+                    By submitting this form, you agree that Dhruvi Software Solutions may use these details solely to respond to your project inquiry.
+                  </p>
+
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 rounded-xl text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition-all shadow-md shadow-sky-600/20 flex items-center justify-center space-x-2"
+                    className="w-full py-3.5 rounded-xl text-sm font-bold text-white bg-sky-700 hover:bg-sky-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors shadow-sm flex items-center justify-center space-x-2"
                   >
                     {loading ? (
                       <span className="flex items-center space-x-2">
-                        <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                        <span>Evaluating Technical Scope...</span>
+                        <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>Submitting Inquiry...</span>
                       </span>
                     ) : (
                       <>

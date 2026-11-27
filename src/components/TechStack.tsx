@@ -1,129 +1,56 @@
-"use client";
-
-import React, { useState } from "react";
-import { Cloud, Database, Globe, Server, Smartphone } from "lucide-react";
-
-const techCategories = [
-  {
-    id: "frontend",
-    title: "Frontend Engineering",
-    icon: <Globe className="h-4 w-4" />,
-    items: [
-      { name: "Next.js 14+", desc: "Server rendering, SSG & App Router" },
-      { name: "React", desc: "Interactive UI component architectures" },
-      { name: "TypeScript", desc: "Strict end-to-end type safety" },
-      { name: "Tailwind CSS", desc: "Utility-first design systems" },
-      { name: "Framer Motion", desc: "Fluid micro-animations & state transitions" },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend & Microservices",
-    icon: <Server className="h-4 w-4" />,
-    items: [
-      { name: "Node.js / Express", desc: "High-throughput asynchronous APIs" },
-      { name: "Python / FastAPI", desc: "AI parsing, worker tasks & data processing" },
-      { name: ".NET Core", desc: "Enterprise application logic & security" },
-      { name: "GraphQL & REST", desc: "Structured data API endpoints" },
-    ],
-  },
-  {
-    id: "mobile",
-    title: "Mobile Development",
-    icon: <Smartphone className="h-4 w-4" />,
-    items: [
-      { name: "React Native", desc: "Cross-platform iOS and Android apps" },
-      { name: "Flutter", desc: "High-performance native mobile UIs" },
-      { name: "iOS (Swift)", desc: "Native Apple ecosystem engineering" },
-      { name: "Android (Kotlin)", desc: "Native Android hardware integrations" },
-    ],
-  },
-  {
-    id: "databases",
-    title: "Databases & Caching",
-    icon: <Database className="h-4 w-4" />,
-    items: [
-      { name: "PostgreSQL", desc: "Relational ACID persistence with read-replicas" },
-      { name: "Redis", desc: "Sub-millisecond in-memory caching & pub/sub" },
-      { name: "MongoDB", desc: "Document storage for unstructured payloads" },
-      { name: "SQL Server", desc: "Enterprise relational database clusters" },
-    ],
-  },
-  {
-    id: "cloud",
-    title: "Cloud & DevOps",
-    icon: <Cloud className="h-4 w-4" />,
-    items: [
-      { name: "AWS", desc: "EC2, ECS, Lambda, RDS & S3 infrastructure" },
-      { name: "Docker", desc: "Containerized application environments" },
-      { name: "Kubernetes", desc: "Container orchestration & auto-scaling" },
-      { name: "GitHub Actions", desc: "Automated CI/CD build & test pipelines" },
-    ],
-  },
-];
+import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { technologiesData } from "@/data/technologiesData";
 
 export function TechStack() {
-  const [activeCategory, setActiveCategory] = useState("frontend");
-
   return (
-    <section className="py-16 sm:py-24 bg-slate-50 border-t border-b border-slate-200 relative overflow-hidden">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-mono">
-            <span>Technologies We Use</span>
+    <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
+              Verified Core Stack
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Technologies We Build With Daily
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Rather than claiming dozens of unrelated tools, we specialize in a cohesive TypeScript stack powering Neojan, Talentgate, and client web and mobile platforms.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Our Technology Stack
-          </h2>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            We use reliable, modern tools and frameworks that we actively use in our own products and client applications.
-          </p>
+          <Link
+            href="/technologies"
+            className="text-sm font-semibold text-sky-700 hover:text-sky-800 inline-flex items-center gap-1 shrink-0"
+          >
+            <span>Explore technology capabilities</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex justify-center">
-          <div className="inline-flex p-1.5 rounded-xl bg-white border border-slate-200 shadow-sm space-x-1 sm:space-x-2 overflow-x-auto max-w-full">
-            {techCategories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center space-x-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
-                  activeCategory === cat.id
-                    ? "bg-sky-600 text-white shadow-md shadow-sky-600/20"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                }`}
-              >
-                {cat.icon}
-                <span>{cat.title}</span>
-              </button>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {technologiesData.map((tech) => (
+            <Link
+              key={tech.slug}
+              href={`/technologies/${tech.slug}`}
+              className="p-6 rounded-xl bg-white border border-slate-200 hover:border-sky-700 transition-colors flex flex-col justify-between group"
+            >
+              <div className="space-y-2">
+                <span className="text-xs font-medium text-sky-700">{tech.category}</span>
+                <h3 className="text-lg font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                  {tech.name}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                  {tech.overview}
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-sky-700">
+                <span>View {tech.name} architecture &amp; fit</span>
+                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+            </Link>
+          ))}
         </div>
-
-        {/* Active Grid Display */}
-        {techCategories.map((cat) => {
-          if (cat.id !== activeCategory) return null;
-
-          return (
-            <div key={cat.id} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {cat.items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-5 rounded-xl bg-white border border-slate-200 hover:border-sky-300 shadow-sm transition-all space-y-1.5"
-                >
-                  <div className="font-bold text-sm text-slate-900 flex items-center justify-between">
-                    <span>{item.name}</span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 font-mono text-sky-700 border border-slate-200 font-medium">
-                      Production Ready
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-500">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          );
-        })}
       </div>
     </section>
   );

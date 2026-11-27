@@ -1,86 +1,72 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { NeojanDashboardMockup } from "@/components/UiMockups";
 
 export function HeroSection() {
   return (
-    <section className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 overflow-hidden bg-gradient-to-b from-sky-50/70 via-white to-slate-50">
-      {/* Background Soft Accent Light Halos */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-sky-300/20 blur-[130px] rounded-full pointer-events-none -z-10"></div>
-      <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-indigo-200/20 blur-[110px] rounded-full pointer-events-none -z-10"></div>
-
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Copy & Value Proposition */}
+    <section className="pt-10 sm:pt-16 pb-16 sm:pb-20 bg-white border-b border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Clear Commercial Value Proposition */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            {/* Category Badge */}
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-mono">
-              <span className="h-2 w-2 rounded-full bg-sky-500 animate-pulse"></span>
-              <span>Software Development & In-House Products</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-              We Build Software That{" "}
-              <span className="bg-gradient-to-r from-sky-600 via-indigo-600 to-blue-600 bg-clip-text text-transparent">
-                Moves Businesses Forward.
-              </span>
-            </h1>
-
-            {/* Subtext */}
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              We build custom software applications and SaaS platforms for growing businesses, and we create our own software products like <strong className="text-sky-700 font-semibold">Neojan</strong> and <strong className="text-indigo-700 font-semibold">Talentgate</strong>.
+            <p className="text-xs sm:text-sm font-semibold text-sky-700 tracking-wide uppercase">
+              Custom Software · Web & Mobile Apps · In-House Products
             </p>
 
-            {/* Dual CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-2">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Custom Software, Web &amp; Mobile App Development for Growing Businesses
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+              Dhruvi Software Solutions partners with startups and established companies globally to build custom business software, Next.js web applications, React Native mobile apps, and multi-tenant SaaS platforms—informed by running our own products,{" "}
+              <Link href="/products/neojan" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-800">
+                Neojan
+              </Link>{" "}
+              and{" "}
+              <Link href="/products/talentgate" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-800">
+                Talentgate
+              </Link>
+              .
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition-all shadow-md shadow-sky-600/20 group"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors shadow-sm group"
               >
                 <span>Start Your Project</span>
-                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
-                href="/products"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 hover:border-sky-400 transition-all shadow-sm"
+                href="/services"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-sm font-semibold text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-300 transition-colors"
               >
-                <Sparkles className="mr-2 h-4 w-4 text-sky-600" />
-                <span>Explore Our Products</span>
+                <span>Discuss Your Software Requirements</span>
               </Link>
             </div>
 
-            {/* Key Assurance Indicators */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-200 text-xs text-slate-600 font-medium">
+            {/* Grounded Engineering Assurances */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 border-t border-slate-200 text-xs text-slate-700 font-medium">
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" />
-                <span>In-House Software Products</span>
+                <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0" />
+                <span>100% Source Code &amp; IP Ownership</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" />
-                <span>100% Source Code Ownership</span>
+                <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0" />
+                <span>Builders of Neojan &amp; Talentgate</span>
               </div>
               <div className="flex items-center space-x-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0" />
-                <span>Clear 7-Step Process</span>
+                <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0" />
+                <span>Remote Global Collaboration</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Dynamic Interactive UI Mockup Showcase */}
+          {/* Right Column: Live Product Craftsmanship Preview */}
           <div className="lg:col-span-6">
-            <div className="relative">
-              {/* Soft Halo */}
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-400 opacity-20 blur-md"></div>
-
-              {/* Mockup Container */}
-              <div className="relative rounded-2xl border border-slate-200 bg-white p-2 sm:p-3 shadow-xl">
-                <NeojanDashboardMockup />
-              </div>
-            </div>
+            <NeojanDashboardMockup />
           </div>
         </div>
       </div>

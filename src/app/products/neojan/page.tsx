@@ -1,19 +1,23 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ExternalLink, Workflow } from "lucide-react";
 import { NeojanDashboardMockup } from "@/components/UiMockups";
 import { JsonLd } from "@/components/JsonLd";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { productsData } from "@/data/productsData";
+import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const neojanData = productsData.find((p) => p.id === "neojan")!;
 
-export const metadata = {
-  title: "Neojan | Enterprise Operations & Workflow Intelligence Platform",
+export const metadata = buildMetadata({
+  title: "Neojan | Modern HRMS, Payroll & Task Management Platform",
   description:
-    "Neojan is an enterprise operations platform built and operated by Dhruvi Software Solutions. Unify workflows, real-time analytics, and data pipelines.",
-};
+    "Neojan is a workforce and operations platform built by Dhruvi Software Solutions to unify task management, bug tracking, HR workflows, payroll, and team collaboration.",
+  path: "/products/neojan",
+});
 
-const neojanSchema = {
+const neojanSchema: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   name: "Neojan",
@@ -23,48 +27,62 @@ const neojanSchema = {
   description: neojanData.fullDescription,
   author: {
     "@type": "Organization",
-    name: "Dhruvi Software Solutions",
-    url: "https://dhruvisoftwaresolutions.com",
+    name: SITE_NAME,
+    url: SITE_URL,
   },
 };
 
 export default function NeojanPage() {
   return (
-    <div className="py-6 sm:py-12 bg-slate-50 min-h-screen space-y-12 sm:space-y-16">
+    <div className="py-10 sm:py-14 bg-slate-50 min-h-screen">
       <JsonLd data={neojanSchema} />
 
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Breadcrumb */}
-        <nav className="text-xs font-mono text-slate-500 flex items-center space-x-2">
-          <Link href="/" className="hover:text-sky-600">Home</Link>
-          <span>/</span>
-          <Link href="/products" className="hover:text-sky-600">Products</Link>
-          <span>/</span>
-          <span className="text-sky-700 font-semibold">Neojan</span>
-        </nav>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <Breadcrumbs
+          items={[
+            { name: "Home", href: "/" },
+            { name: "Products", href: "/products" },
+            { name: "Neojan", href: "/products/neojan" },
+          ]}
+        />
 
-        {/* Hero Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-mono">
-              <span>Live Platform · www.neojan.com</span>
+          <div className="lg:col-span-6 space-y-5">
+            <div className="p-3 rounded-xl bg-white border border-slate-200 w-fit">
+              <Image
+                src="/neojan-card-header.png"
+                alt="Neojan official product brand lockup"
+                width={430}
+                height={175}
+                className="h-auto w-72 sm:w-80 object-contain"
+              />
             </div>
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+              Live In-House Product · www.neojan.com
+            </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Neojan — Enterprise Operations & Workflow Intelligence
+              Neojan — Modern HRMS &amp; Task Management
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
-              {neojanData.description}
+            <p className="text-base text-slate-700 leading-relaxed">
+              {neojanData.fullDescription}
             </p>
-            <div className="flex items-center space-x-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href="https://www.neojan.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 transition-colors shadow-md shadow-sky-600/20 group"
+                className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors"
               >
-                <span>Visit Neojan Platform (www.neojan.com)</span>
+                <span>Visit Neojan (www.neojan.com)</span>
                 <ExternalLink className="ml-2 h-4 w-4" />
               </a>
+              <Link
+                href="/services/saas-development"
+                className="inline-flex items-center px-5 py-3.5 rounded-lg text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-colors"
+              >
+                <span>See Our SaaS Engineering</span>
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </div>
           </div>
 
@@ -73,29 +91,33 @@ export default function NeojanPage() {
           </div>
         </div>
 
-        {/* Capabilities Grid */}
-        <div className="space-y-8 pt-8 border-t border-slate-200">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Core Platform Capabilities</h2>
-            <p className="text-xs sm:text-sm text-slate-600">Engineered with high concurrency, microservice event queues, and real-time analytical persistence.</p>
+        <div className="space-y-6 pt-8 border-t border-slate-200">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Core Platform Capabilities
+            </h2>
+            <p className="text-sm text-slate-600">
+              Designed and operated by Dhruvi Software Solutions for growing product and operations teams.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {neojanData.keyCapabilities.map((cap, i) => (
-              <div key={i} className="p-6 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
-                <div className="p-2.5 rounded-lg bg-sky-100 text-sky-700 border border-sky-200 w-fit">
+              <div key={i} className="p-6 rounded-xl bg-white border border-slate-200 space-y-3">
+                <div className="p-2 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 w-fit">
                   <Workflow className="h-5 w-5" />
                 </div>
                 <h3 className="text-lg font-bold text-slate-900">{cap.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{cap.description}</p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {cap.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Modules Breakdown */}
-        <div className="p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-6">
-          <h3 className="text-xl font-bold text-slate-900">Included Neojan Modules</h3>
+        <div className="p-8 rounded-2xl bg-white border border-slate-200 space-y-5">
+          <h2 className="text-xl font-bold text-slate-900">Included Neojan Modules</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {neojanData.modules.map((mod, i) => (
               <div key={i} className="p-4 rounded-lg bg-slate-50 border border-slate-200 space-y-1">

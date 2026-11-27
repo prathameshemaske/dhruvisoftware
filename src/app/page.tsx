@@ -1,64 +1,110 @@
 import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { HeroSection } from "@/components/HeroSection";
 import { OwnedProductsSection } from "@/components/ProductCard";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { IndustriesSection } from "@/components/IndustriesSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { TechStack } from "@/components/TechStack";
 import { CaseStudiesSection } from "@/components/CaseStudiesSection";
+import { FaqSection } from "@/components/FaqSection";
 import { ProjectPlannerForm } from "@/components/ProjectPlannerForm";
 import { CustomSoftwareArchitectureDiagram } from "@/components/UiMockups";
 import { productsData } from "@/data/productsData";
+import { companyData } from "@/data/companyData";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Software Development Company | Web & Mobile App Development | Dhruvi",
+  description:
+    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside Neojan and Talentgate.",
+  path: "/",
+  keywords: [
+    "software development company",
+    "custom software development company",
+    "web application development company",
+    "mobile app development company",
+    "SaaS development company",
+    "Neojan",
+    "Talentgate",
+  ],
+});
 
 export default function HomePage() {
   return (
-    <div className="space-y-0 bg-slate-50 text-slate-900">
+    <div className="bg-slate-50 text-slate-900">
       {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Positioning & Capability Strip */}
-      <div className="border-y border-slate-200 bg-white py-4 font-mono text-xs text-slate-600 overflow-x-auto shadow-sm">
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between whitespace-nowrap gap-6">
-          <span className="text-sky-700 font-semibold flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-sky-600 animate-ping"></span>
-            IN-HOUSE PRODUCTS & CUSTOM SOFTWARE
-          </span>
-          <span>Our Owned Products (Neojan & Talentgate)</span>
-          <span>·</span>
-          <span>Custom Software Development</span>
-          <span>·</span>
-          <span>SaaS Product Development</span>
-          <span>·</span>
-          <span>Software Modernization</span>
+      {/* 2. Concise Capability Navigation Strip */}
+      <div className="border-b border-slate-200 bg-slate-50 py-3.5 text-xs text-slate-700">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-semibold text-slate-900">Core Focus:</span>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <Link href="/services/custom-software-development" className="hover:text-sky-700 font-medium">
+              Custom Software
+            </Link>
+            <Link href="/services/web-application-development" className="hover:text-sky-700 font-medium">
+              Web Applications
+            </Link>
+            <Link href="/services/mobile-app-development" className="hover:text-sky-700 font-medium">
+              Mobile Apps (React Native)
+            </Link>
+            <Link href="/services/saas-development" className="hover:text-sky-700 font-medium">
+              SaaS Platforms
+            </Link>
+            <Link href="/services/software-modernization" className="hover:text-sky-700 font-medium">
+              Modernization
+            </Link>
+          </div>
+          <Link
+            href="/contact"
+            className="text-sky-700 font-semibold hover:text-sky-800 inline-flex items-center gap-1"
+          >
+            <span>Start a project</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
 
-      {/* 3. Owned Products Pillar (Neojan & Talentgate) */}
-      <OwnedProductsSection products={productsData} />
-
-      {/* 4. Why Choose Us ("We Build Products, Not Just Projects") */}
-      <WhyChooseUs />
-
-      {/* 5. Custom Engineering Services Grid */}
+      {/* 3. Custom Software, Web & Mobile Services */}
       <ServicesGrid />
 
-      {/* 6. System Architecture Visual Showcase */}
-      <section className="py-16 sm:py-20 bg-white border-t border-b border-slate-200">
-        <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12">
+      {/* 4. In-House Products (Neojan & Talentgate) */}
+      <OwnedProductsSection products={productsData} />
+
+      {/* 5. Why Choose Dhruvi Software Solutions */}
+      <WhyChooseUs />
+
+      {/* 6. Industries Served */}
+      <IndustriesSection />
+
+      {/* 7. System Architecture Blueprint */}
+      <section className="py-14 sm:py-16 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <CustomSoftwareArchitectureDiagram />
         </div>
       </section>
 
-      {/* 7. How We Work (7-Step Process) */}
+      {/* 8. 7-Step Development Process */}
       <ProcessSection />
 
-      {/* 8. Categorized Production Tech Stack */}
+      {/* 9. Verified Technology Stack */}
       <TechStack />
 
-      {/* 9. Case Studies & Proof */}
+      {/* 10. Case Studies & Proof */}
       <CaseStudiesSection />
 
-      {/* 10. Direct Project Planner & Consultation Form */}
+      {/* 11. FAQs */}
+      <FaqSection
+        title="Questions From Founders & Engineering Leads"
+        subtitle="Clear answers on ownership, remote international collaboration, and how we modernize or build new software."
+        faqs={companyData.faqs}
+      />
+
+      {/* 12. Project Inquiry CTA & Form */}
       <ProjectPlannerForm />
     </div>
   );

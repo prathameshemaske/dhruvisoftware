@@ -1,137 +1,163 @@
 import React from "react";
 import Link from "next/link";
-import { Cpu, Mail, ArrowRight, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
 import { companyData } from "@/data/companyData";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 text-xs sm:text-sm font-sans pt-16 pb-12">
-      <div className="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
-        {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
-          {/* Brand Pillar */}
+    <footer className="bg-slate-900 border-t border-slate-800 text-slate-300 text-xs sm:text-sm font-sans pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+          {/* Brand Summary */}
           <div className="lg:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center space-x-3 group">
-              <img
+            <Link href="/" className="flex items-center space-x-3 group w-fit">
+              <Image
                 src="/brand-symbol-transparent.png"
                 alt="Dhruvi Software Solutions"
+                width={36}
+                height={40}
                 className="h-10 w-auto object-contain"
               />
               <div className="flex flex-col">
                 <span className="font-extrabold text-lg tracking-tight text-white leading-none">
-                  Dhruvi <span className="text-sky-400 font-black">SOFTWARE</span>
+                  Dhruvi <span className="text-sky-400 font-black">Software</span>
                 </span>
-                <span className="text-[9px] font-mono text-slate-400 tracking-wider uppercase mt-1">
-                  BUILDING A BRIGHTER DIGITAL TOMORROW
+                <span className="text-[11px] text-slate-400 tracking-wide mt-1">
+                  {companyData.tagline}
                 </span>
               </div>
             </Link>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-              We build custom software applications and SaaS platforms for growing businesses, and we create our own software products like Neojan and Talentgate.
+              We engineer custom software, web applications, mobile apps, and SaaS platforms for businesses globally, and build our own platforms Neojan and Talentgate.
             </p>
-            <div className="pt-2 space-y-2 text-xs font-mono text-slate-300">
+            <div className="pt-1 space-y-2 text-xs text-slate-300">
               <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-sky-400 shrink-0" />
-                <span className="text-slate-300 font-semibold">Coming soon..!</span>
+                <MapPin className="h-4 w-4 text-sky-400 shrink-0" />
+                <span>{companyData.location} · Serving global clients remotely</span>
+              </div>
+              <div>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-sky-300 hover:text-sky-200 font-semibold transition-colors"
+                >
+                  <span>Discuss Your Software Requirements</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* Column 1: Products & Ecosystem */}
+          {/* Core & Specialized Services */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">Our Products</h4>
-            <ul className="space-y-2 text-slate-300 text-xs">
+            <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
+              Services
+            </p>
+            <ul className="space-y-2.5 text-slate-300 text-xs">
               <li>
-                <a
-                  href="https://www.neojan.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-sky-300 transition-colors flex items-center gap-2"
-                >
-                  <img src="/neojan-icon.png" alt="Neojan" className="h-4 w-4 rounded object-contain shrink-0" />
-                  <span>Neojan Platform</span>
-                  <ExternalLink className="h-3 w-3 text-sky-400" />
-                </a>
-              </li>
-              <li>
-                <Link href="/products/talentgate" className="hover:text-sky-300 transition-colors flex items-center gap-2">
-                  <img src="/talentgate-icon.png" alt="Talentgate" className="h-4 w-4 rounded object-contain shrink-0" />
-                  <span>Talentgate Suite</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono">Launching Soon</span>
+                <Link href="/services/custom-software-development" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Custom Software Development
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="hover:text-sky-300 transition-colors">
-                  Products Overview
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: Engineering Services */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">Engineering Services</h4>
-            <ul className="space-y-2 text-slate-300 text-xs">
-              <li>
-                <Link href="/services/custom-software-development" className="hover:text-sky-300 transition-colors">
-                  Custom Software
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/saas-development" className="hover:text-sky-300 transition-colors">
-                  SaaS Product Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/web-application-development" className="hover:text-sky-300 transition-colors">
-                  Web Applications
-                </Link>
-              </li>
-              <li>
-                <Link href="/services/mobile-app-development" className="hover:text-sky-300 transition-colors">
+                <Link href="/services/mobile-app-development" className="py-0.5 inline-block hover:text-white transition-colors">
                   Mobile App Development
                 </Link>
               </li>
               <li>
-                <Link href="/services/product-engineering" className="hover:text-sky-300 transition-colors">
-                  Product Engineering
+                <Link href="/services/web-application-development" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Web Application Development
                 </Link>
               </li>
               <li>
-                <Link href="/services/software-modernization" className="hover:text-sky-300 transition-colors">
-                  Legacy Modernization
+                <Link href="/services/saas-development" className="py-0.5 inline-block hover:text-white transition-colors">
+                  SaaS Product Development
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-sky-300 transition-colors text-sky-400 font-semibold">
+                <Link href="/services/software-modernization" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Software Modernization
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="py-0.5 inline-block text-sky-300 hover:text-sky-200 font-semibold transition-colors">
                   All 12 Services →
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Company & Resources */}
+          {/* Products & Technical Ecosystem */}
           <div className="space-y-3">
-            <h4 className="text-xs font-mono text-sky-400 uppercase tracking-wider font-semibold">Company & Insights</h4>
-            <ul className="space-y-2 text-slate-300 text-xs">
+            <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
+              Products &amp; Stack
+            </p>
+            <ul className="space-y-2.5 text-slate-300 text-xs">
               <li>
-                <Link href="/about" className="hover:text-sky-300 transition-colors">
-                  About Philosophy
+                <Link href="/products/neojan" className="py-0.5 hover:text-white transition-colors inline-flex items-center gap-2">
+                  <Image src="/neojan-icon.png" alt="Neojan" width={16} height={16} className="h-4 w-4 rounded object-contain shrink-0" />
+                  <span>Neojan (HRMS &amp; Tasks)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="hover:text-sky-300 transition-colors">
-                  Case Studies & Proof
+                <Link href="/products/talentgate" className="py-0.5 hover:text-white transition-colors inline-flex items-center gap-2">
+                  <Image src="/talentgate-icon.png" alt="Talentgate" width={16} height={16} className="h-4 w-4 rounded object-contain shrink-0" />
+                  <span>Talentgate (Launching Soon)</span>
                 </Link>
               </li>
               <li>
-                <Link href="/insights" className="hover:text-sky-300 transition-colors">
-                  Engineering Insights
+                <a
+                  href="https://www.neojan.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-0.5 hover:text-white transition-colors inline-flex items-center gap-1"
+                >
+                  <span>Visit neojan.com</span>
+                  <ExternalLink className="h-3 w-3 text-sky-400" />
+                </a>
+              </li>
+              <li>
+                <Link href="/technologies" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Technologies Stack
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-sky-300 transition-colors">
-                  Start a Project
+                <Link href="/industries" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Industries Served
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Company & Insights */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
+              Company
+            </p>
+            <ul className="space-y-2.5 text-slate-300 text-xs">
+              <li>
+                <Link href="/about" className="py-0.5 inline-block hover:text-white transition-colors">
+                  About Dhruvi
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Engineering Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Software Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="py-0.5 inline-block hover:text-white transition-colors">
+                  Start Your Project
                 </Link>
               </li>
             </ul>
@@ -139,43 +165,12 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+        <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} Dhruvi Software Solutions. All rights reserved. Building reliable software products and solutions.
+            © {new Date().getFullYear()} {companyData.name}. All rights reserved.
           </div>
-          <div className="flex items-center space-x-6">
-            {companyData.socialLinks.linkedin && (
-              <a
-                href={companyData.socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-400 transition-colors flex items-center gap-1.5"
-              >
-                <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-            )}
-            {companyData.socialLinks.twitter && (
-              <a
-                href={companyData.socialLinks.twitter}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-400 transition-colors flex items-center gap-1.5"
-              >
-                <svg className="h-4 w-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-                <span>X (Twitter)</span>
-              </a>
-            )}
-            {!companyData.socialLinks.linkedin && !companyData.socialLinks.twitter && (
-              <div className="flex items-center gap-1.5 text-slate-300 font-semibold">
-                <Mail className="h-3.5 w-3.5 text-sky-400" />
-                <span>Coming soon..!</span>
-              </div>
-            )}
+          <div className="flex flex-wrap items-center gap-4">
+            <span>Custom Software · Web & Mobile Apps · SaaS Platforms</span>
           </div>
         </div>
       </div>
