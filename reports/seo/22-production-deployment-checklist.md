@@ -14,23 +14,23 @@
 - [x] Unknown URLs return `404` with `noindex`
 - [x] No `.env` or secret credentials committed (`.gitignore` excludes `.env*`)
 
-## Post-Deploy Verification (Execute Immediately After Vercel Build Completes)
+## Post-Deploy Verification (Status on Live `https://www.dhruvisoftwaresolutions.com`)
 - [ ] **1. Canonical & Redirect Check:**
-  - Confirm `https://www.dhruvisoftwaresolutions.com/` returns `200 OK`
-  - Confirm `https://dhruvisoftwaresolutions.com/` returns `308` -> `https://www.dhruvisoftwaresolutions.com/`
-  - Confirm `https://dhruvisoftwaresolutions.in/` returns `308` (or `301`, NOT `307`) -> `https://www.dhruvisoftwaresolutions.com/`. If still `307`, update Domain Redirect settings in Vercel Project -> Settings -> Domains.
-- [ ] **2. Crawl & Endpoint Sanity Check:**
-  - Verify `https://www.dhruvisoftwaresolutions.com/sitemap.xml` lists all 42 `www` URLs
-  - Verify `https://www.dhruvisoftwaresolutions.com/robots.txt` references `https://www.dhruvisoftwaresolutions.com/sitemap.xml`
-  - Verify `https://www.dhruvisoftwaresolutions.com/opengraph-image` loads as `image/png` (1200×630)
+  - [x] `https://www.dhruvisoftwaresolutions.com/` returns `200 OK`
+  - [x] `https://dhruvisoftwaresolutions.com/` returns `308` -> `https://www.dhruvisoftwaresolutions.com/`
+  - [ ] **ACTION NEEDED:** `https://dhruvisoftwaresolutions.in/` & `https://www.dhruvisoftwaresolutions.in/` still return `HTTP 307` -> `https://www.dhruvisoftwaresolutions.com/`. Update `.in` Domain Redirect settings in Vercel Project -> Settings -> Domains to `308 Permanent` (or `301`).
+- [x] **2. Crawl & Endpoint Sanity Check:**
+  - [x] `https://www.dhruvisoftwaresolutions.com/sitemap.xml` lists all 42 `www` URLs (`200 OK`, 0 broken links, 0 orphans)
+  - [x] `https://www.dhruvisoftwaresolutions.com/robots.txt` references `https://www.dhruvisoftwaresolutions.com/sitemap.xml`
+  - [x] `https://www.dhruvisoftwaresolutions.com/opengraph-image` loads as `image/png` (`200 OK`)
 - [ ] **3. Safe Production Contact Form Smoke Test:**
   - Open `https://www.dhruvisoftwaresolutions.com/contact`
   - Submit **one** clearly labeled real verification entry (e.g., Name: `Prathamesh (Deploy Smoke Test)`, Email: owner inbox, Description: `Post-deployment contact form verification test.`)
   - Confirm UI shows success state and the entry appears in the Google Sheet connected to Google Form `entry.1500870667`
   - Delete the smoke-test row from the Google Sheet afterward if desired
 - [ ] **4. Live Performance & Rich Results Validation:**
-  - Run `https://pagespeed.web.dev/` on `https://www.dhruvisoftwaresolutions.com/` (Mobile & Desktop) to verify live Vercel Edge LCP (`<= 2.5s`)
-  - Validate `/` and `/services/custom-software-development` in Google Rich Results Test (`https://search.google.com/test/rich-results`)
+  - [x] Live Lighthouse CLI against `https://www.dhruvisoftwaresolutions.com/`: Mobile Performance `98`, Accessibility `100`, Best Practices `100`, SEO `100`, LCP `2.3s`; Desktop `100 / 100 / 100 / 100`, LCP `0.5s`
+  - [ ] Optional: Validate `/` and `/services/custom-software-development` in Google Rich Results Test (`https://search.google.com/test/rich-results`)
 - [ ] **5. Search Console & Analytics:**
   - Submit `https://www.dhruvisoftwaresolutions.com/sitemap.xml` in Google Search Console & Bing Webmaster Tools
   - Configure GA4 (`gtag`) / GTM ID once available so `cta_click`, `project_inquiry_start`, `project_inquiry_submit`, and `project_inquiry_error` events record conversions
