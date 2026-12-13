@@ -1,10 +1,18 @@
 export interface CompanyInfo {
   name: string;
+  tradeName: string;
+  legalEntityName: string;
+  entityType: string;
   tagline: string;
   shortDescription: string;
   longDescription: string;
   foundingYear: number;
   location: string;
+  registeredAddress: string;
+  supportEmail: string;
+  supportPhone: string;
+  businessHours: string;
+  responseSla: string;
   contactNote: string;
   serviceRegions: string[];
   socialLinks: {
@@ -18,14 +26,23 @@ export interface CompanyInfo {
 
 export const companyData: CompanyInfo = {
   name: "Dhruvi Software Solutions",
+  tradeName: "Dhruvi Software Solutions",
+  legalEntityName: "[ACTUAL_PROPRIETOR_NAME]", // TODO: replace locally with exact proprietor name from PAN/GST
+  entityType: "Sole Proprietorship",
   tagline: "Building a Brighter Digital Tomorrow",
   shortDescription:
-    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside our in-house products Neojan and Talentgate.",
+    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for businesses in India and worldwide, and operates Neojan.",
   longDescription:
-    "Founded in 2021 in Maharashtra, India, Dhruvi Software Solutions partners with startups and established businesses globally to design, build, and maintain custom software, web portals, cross-platform mobile apps, and SaaS platforms. Because we also build and operate our own software products (Neojan and Talentgate), every client system is engineered for day-to-day reliability, maintainability, and clean user adoption.",
+    "Founded in 2021 and headquartered in Mumbai, Maharashtra, India, Dhruvi Software Solutions is a Sole Proprietorship partnering with growing businesses and startups to design, build, and maintain custom software, web portals, cross-platform mobile apps, and B2B SaaS platforms. Alongside custom client software engineering, we operate Neojan — our live B2B SaaS platform for project management, HR/payroll operations, QA tracking, and client invoicing in INR.",
   foundingYear: 2021,
-  location: "Maharashtra, India",
-  contactNote: "Project enquiries via our consultation form — response within 1–2 business days.",
+  location: "Mumbai, Maharashtra, India",
+  registeredAddress:
+    "302, Sainath Nagar, Pocket No. 07, C Cross Road No. 21, MIDC, Mumbai, Maharashtra 400093, India",
+  supportEmail: "contact@dhruvisoftwaresolutions.com",
+  supportPhone: "+91-XXXXXXXXXX", // TODO: replace locally with live business phone
+  businessHours: "Monday – Friday, 10:00 AM – 6:30 PM IST",
+  responseSla: "Within 24 business hours (billing/dispute resolution within 2–3 business days)",
+  contactNote: "Project & product enquiries — response within 24 business hours.",
   serviceRegions: [
     "United States",
     "United Kingdom",
@@ -40,7 +57,7 @@ export const companyData: CompanyInfo = {
     twitter: "",
   },
   metrics: [
-    { value: "2", label: "In-House Platforms", subtext: "Neojan (Live) & Talentgate" },
+    { value: "1", label: "Live B2B SaaS Platform", subtext: "Neojan (Projects, HRMS & Invoicing)" },
     { value: "100%", label: "Code & IP Ownership", subtext: "Transferred directly to clients" },
     { value: "12", label: "Core & Specialized Services", subtext: "Custom, Web, Mobile & SaaS" },
     { value: "7-Step", label: "Structured Delivery", subtext: "Discovery through post-launch care" },
@@ -49,7 +66,7 @@ export const companyData: CompanyInfo = {
     {
       title: "Product-Minded Engineering",
       description:
-        "Operating our own software platforms (Neojan and Talentgate) keeps us grounded in real user workflows, data integrity, and long-term maintainability.",
+        "Operating our own live B2B SaaS platform (Neojan) keeps us grounded in real user workflows, data integrity, and long-term maintainability.",
       icon: "Cpu",
     },
     {
@@ -85,7 +102,7 @@ export const companyData: CompanyInfo = {
     {
       question: "What makes Dhruvi different from traditional outsourcing agencies?",
       answer:
-        "We design, ship, and maintain our own software products — Neojan (HRMS, payroll, and task management) and Talentgate (recruitment and applicant tracking). Running live products gives our engineers practical discipline around usability, uptime, and clean code.",
+        "We design, ship, and maintain our own live B2B SaaS product — Neojan (projects, HRMS, payroll, QA tracking, and INR invoicing). Running a live product gives our engineers practical discipline around usability, uptime, and clean code.",
     },
     {
       question: "Can you modernize an existing legacy system without halting daily work?",

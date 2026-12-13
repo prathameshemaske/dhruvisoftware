@@ -26,7 +26,7 @@ export const technologiesData: TechnologyItem[] = [
       "Custom React web applications, interactive business dashboards, and SaaS interfaces built with TypeScript and clean component architecture.",
     headline: "React Application Development for Interactive Business Software",
     overview:
-      "React is our primary library for building responsive, stateful user interfaces—from Kanban hiring boards in Talentgate to data-rich operational dashboards and client portals.",
+      "React is our primary library for building responsive, stateful user interfaces—from project and QA workflow boards in Neojan to data-rich operational dashboards and client portals.",
     whenToUse: [
       "Interactive admin dashboards with complex filtering, tables, and real-time state updates",
       "Multi-step SaaS onboarding, workflow builders, and collaborative workspaces",
@@ -52,7 +52,7 @@ export const technologiesData: TechnologyItem[] = [
       "Unstructured state management can grow brittle over time without strict TypeScript interfaces and clear data-fetching boundaries.",
     ],
     relatedServiceSlugs: ["web-application-development", "saas-development", "ui-ux-design"],
-    relatedCaseStudySlugs: ["recruitment-platform-scaling", "fintech-portal-modernization"],
+    relatedCaseStudySlugs: ["fintech-portal-modernization"],
     faqs: [
       {
         question: "When do you recommend plain React vs. Next.js?",
@@ -124,7 +124,7 @@ export const technologiesData: TechnologyItem[] = [
       "Reliable Node.js REST APIs, backend services, webhook processors, and business automation systems built in TypeScript.",
     headline: "Node.js Backend Services, REST APIs & System Integrations",
     overview:
-      "Node.js with TypeScript forms the backbone of our backend services, powering RESTful APIs, authentication layers, scheduled workflows, and third-party integrations across Neojan, Talentgate, and client platforms.",
+      "Node.js with TypeScript forms the backbone of our backend services, powering RESTful APIs, authentication layers, scheduled workflows, and third-party integrations across Neojan and client platforms.",
     whenToUse: [
       "JSON-first REST APIs serving both Next.js web portals and React Native mobile apps",
       "Integration middleware syncing CRMs, payment gateways, carriers, and accounting systems",
@@ -149,7 +149,7 @@ export const technologiesData: TechnologyItem[] = [
       "CPU-intensive tasks like heavy machine learning inference or large media transcoding are better offloaded to Python workers or dedicated background queues.",
     ],
     relatedServiceSlugs: ["api-integration", "custom-software-development", "enterprise-software-development"],
-    relatedCaseStudySlugs: ["supply-chain-automation", "recruitment-platform-scaling"],
+    relatedCaseStudySlugs: ["supply-chain-automation"],
     faqs: [
       {
         question: "How do you keep Node.js backends maintainable as a project grows?",
@@ -263,7 +263,7 @@ export const technologiesData: TechnologyItem[] = [
       "Reliable PostgreSQL schema design, multi-tenant data isolation, query optimization, and legacy database modernization.",
     headline: "PostgreSQL Data Modeling, Multi-Tenant Isolation & Query Performance",
     overview:
-      "PostgreSQL is our primary relational database across Neojan, Talentgate, and client business platforms. Business software runs on accurate data—so we invest heavily in normalized schemas, foreign-key constraints, indexing, and safe migrations.",
+      "PostgreSQL is our primary relational database across Neojan and client business platforms. Business software runs on accurate data—so we invest heavily in normalized schemas, foreign-key constraints, indexing, and safe migrations.",
     whenToUse: [
       "Business systems handling inventory, orders, billing, HR, or financial records requiring ACID transactions",
       "Multi-tenant SaaS products requiring clean workspace data isolation",

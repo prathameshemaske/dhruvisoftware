@@ -84,65 +84,6 @@ export const caseStudiesData: CaseStudyItem[] = [
     category: "Custom Software Engineering",
   },
   {
-    id: "recruitment-platform-scaling",
-    slug: "recruitment-platform-scaling",
-    title: "Engineering Talentgate: Multi-Workspace Applicant Tracking & Hiring Pipeline",
-    engagementType: "In-House Product Engineering",
-    client: "In-House Product (Talentgate by Dhruvi)",
-    industry: "HR & Recruitment",
-    industrySlug: "hr-and-recruitment",
-    summary:
-      "Designed and engineered Talentgate, our in-house SaaS recruitment suite with visual Kanban hiring pipelines, structured resume indexing, and team scorecards.",
-    overview:
-      "Talentgate is an internal software product built by Dhruvi Software Solutions to give growing companies a focused, fast alternative to bloated applicant tracking software.",
-    challenge:
-      "Hiring managers and recruiters often struggle with cluttered enterprise ATS interfaces or manual spreadsheet trackers that slow down candidate screening and fragment interviewer feedback.",
-    objectives: [
-      "Build a clean multi-workspace SaaS foundation isolating each company's candidate data.",
-      "Design an intuitive drag-and-drop pipeline for moving candidates across hiring stages.",
-      "Index uploaded resumes by skill and experience for quick recruiter search.",
-      "Standardize interviewer evaluation with structured scorecards and automated email updates.",
-    ],
-    solution:
-      "Our product engineering team architected Talentgate using Next.js, TypeScript, Node.js, and PostgreSQL with workspace isolation, structured CV parsing workflows, collaborative feedback rubrics, and automated candidate notification triggers.",
-    architectureDetails: [
-      "Multi-workspace PostgreSQL schema isolating tenant jobs, candidates, and scorecards",
-      "Next.js interactive Kanban pipeline board with optimistic state updates",
-      "Automated resume parsing and keyword indexing service",
-      "Transactional email notifications triggered on stage transitions",
-    ],
-    featuresImplemented: [
-      "Job requisition management and structured application intake",
-      "Kanban candidate pipeline with customizable hiring stages",
-      "Interviewer scorecards and collaborative review notes",
-      "Candidate search by skill tags, experience, and role status",
-    ],
-    qaAndTesting: [
-      "Workspace isolation verification ensuring zero cross-tenant data leakage",
-      "File upload validation and malformed CV edge-case testing",
-      "Responsive layout testing across desktop and tablet hiring workflows",
-    ],
-    securityConsiderations: [
-      "Tenant-scoped authorization checks on every API endpoint",
-      "Sanitized document parsing and restricted file-type validation",
-      "Role-gated access to candidate PII and interview evaluations",
-    ],
-    results: [
-      { metric: "Multi-Tenant", label: "Isolated company workspaces" },
-      { metric: "Kanban UI", label: "Visual candidate stage tracking" },
-      { metric: "Structured", label: "Consistent interview scorecards" },
-    ],
-    techStack: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL"],
-    relatedServiceSlugs: [
-      "saas-development",
-      "web-application-development",
-      "product-engineering",
-    ],
-    relatedTechnologySlugs: ["nextjs", "react", "typescript", "postgresql"],
-    featured: true,
-    category: "SaaS Product Engineering",
-  },
-  {
     id: "fintech-portal-modernization",
     slug: "fintech-portal-modernization",
     title: "Modernizing a Legacy Financial Reporting Portal into a Responsive Web Application",

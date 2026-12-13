@@ -3,39 +3,24 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ExternalLink, Workflow } from "lucide-react";
 import { NeojanDashboardMockup } from "@/components/UiMockups";
-import { JsonLd } from "@/components/JsonLd";
+import { JsonLd, neojanSoftwareJsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { productsData } from "@/data/productsData";
-import { buildMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
 
 const neojanData = productsData.find((p) => p.id === "neojan")!;
 
 export const metadata = buildMetadata({
-  title: "Neojan | Modern HRMS, Payroll & Task Management Platform",
+  title: "Neojan | B2B SaaS for Projects, HRMS, QA Tracking & INR Invoicing",
   description:
-    "Neojan is a workforce and operations platform built by Dhruvi Software Solutions to unify task management, bug tracking, HR workflows, payroll, and team collaboration.",
+    "Neojan is Dhruvi Software Solutions' live B2B SaaS platform for project management, team/HR & payroll operations, QA tracking, and client invoicing in INR.",
   path: "/products/neojan",
 });
-
-const neojanSchema: Record<string, unknown> = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Neojan",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web-based",
-  url: "https://www.neojan.com",
-  description: neojanData.fullDescription,
-  author: {
-    "@type": "Organization",
-    name: SITE_NAME,
-    url: SITE_URL,
-  },
-};
 
 export default function NeojanPage() {
   return (
     <div className="py-10 sm:py-14 bg-slate-50 min-h-screen">
-      <JsonLd data={neojanSchema} />
+      <JsonLd data={neojanSoftwareJsonLd} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         <Breadcrumbs
@@ -58,23 +43,30 @@ export default function NeojanPage() {
               />
             </div>
             <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-              Live In-House Product · www.neojan.com
+              Live B2B SaaS · www.neojan.com
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Neojan — Modern HRMS &amp; Task Management
+              Neojan — Projects, HRMS, QA &amp; Client Invoicing
             </h1>
             <p className="text-base text-slate-700 leading-relaxed">
               {neojanData.fullDescription}
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/pricing"
+                className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors"
+              >
+                <span>View INR Pricing &amp; Plans</span>
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
               <a
                 href="https://www.neojan.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors"
+                className="inline-flex items-center px-5 py-3.5 rounded-lg text-sm font-semibold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 transition-colors"
               >
                 <span>Visit Neojan (www.neojan.com)</span>
-                <ExternalLink className="ml-2 h-4 w-4" />
+                <ExternalLink className="ml-2 h-4 w-4 text-sky-700" />
               </a>
               <Link
                 href="/services/saas-development"
@@ -94,10 +86,10 @@ export default function NeojanPage() {
         <div className="space-y-6 pt-8 border-t border-slate-200">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Core Platform Capabilities
+              Core Neojan Platform Capabilities
             </h2>
             <p className="text-sm text-slate-600">
-              Designed and operated by Dhruvi Software Solutions for growing product and operations teams.
+              Live and active B2B SaaS operated by Dhruvi Software Solutions — plans billed transparently in INR.
             </p>
           </div>
 

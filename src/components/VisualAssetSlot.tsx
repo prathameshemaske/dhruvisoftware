@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export type ArchitectureVariant =
   | "logistics-sync"
-  | "talentgate-ats"
+  | "saas-pipeline"
   | "fintech-modernization"
   | "default";
 
@@ -118,7 +118,7 @@ function ArchitectureSvg({ variant }: { variant: ArchitectureVariant }) {
     );
   }
 
-  if (variant === "talentgate-ats") {
+  if (variant === "saas-pipeline") {
     return (
       <svg
         viewBox="0 0 820 220"

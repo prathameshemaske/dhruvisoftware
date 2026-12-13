@@ -15,6 +15,7 @@ export interface ProductItem {
   status: string;
   highlights: string[];
   externalUrl?: string;
+  pricingUrl?: string;
   schemaType: "SoftwareApplication";
   applicationCategory: string;
   operatingSystem: string;
@@ -26,133 +27,73 @@ export const productsData: ProductItem[] = [
     slug: "neojan",
     name: "Neojan",
     badge: "Live In-House Platform",
-    tagline: "Modern HRMS & Task Management",
+    tagline: "B2B Project, HRMS, QA Tracking & INR Invoicing Suite",
     description:
-      "An all-in-one workforce and operations platform built by Dhruvi Software Solutions to manage tasks, bug tracking, HR workflows, payroll, and team collaboration in one place.",
+      "Neojan is our live B2B SaaS platform built by Dhruvi Software Solutions for project management, team/HR & payroll operations, QA bug tracking, and client invoicing in INR.",
     fullDescription:
-      "Neojan is designed, engineered, and operated in-house by Dhruvi Software Solutions. Built for modern teams that outgrow disconnected spreadsheets and chat threads, Neojan brings daily task management, bug tracking, HR administration, payroll workflows, and team collaboration into a single unified web workspace.",
-    category: "HRMS & Work Management Platform",
+      "Neojan (live at www.neojan.com) is an active, live B2B SaaS platform engineered and operated by Dhruvi Software Solutions. Built for Indian and global product teams, agencies, and growing businesses, Neojan brings project delivery, sprint & QA issue tracking, employee HR & payroll operations, and GST-ready client invoicing in INR into one unified cloud workspace.",
+    category: "B2B SaaS · Project, HRMS, QA & Invoicing",
     architectureType: "Multi-Workspace Cloud Web Platform",
     targetAudience: [
-      "Growing Businesses & Product Teams",
+      "Agencies, IT Teams & Growing Businesses",
       "HR & Payroll Administrators",
       "Engineering & QA Teams Tracking Tasks & Bugs",
-      "Remote & Hybrid Organizations",
+      "Finance Leads Issuing Client Invoices in INR",
     ],
     keyCapabilities: [
       {
-        title: "Task & Bug Management",
+        title: "Project & QA Issue Tracking",
         description:
-          "Organize sprints, assign tasks, track software bugs, and monitor delivery status without switching between separate issue trackers.",
+          "Manage client projects, sprint backlogs, QA test cases, bug severity queues, and delivery milestones in one workspace.",
         icon: "Workflow",
       },
       {
-        title: "HR & Payroll Administration",
+        title: "Team, HR & Payroll Operations",
         description:
-          "Centralize employee records, leave requests, attendance tracking, and structured payroll cycles inside one workspace.",
+          "Centralize employee directories, leave requests, attendance logs, and monthly payroll runs with role-based permissions.",
         icon: "BarChart3",
       },
       {
-        title: "Team Collaboration Workspace",
+        title: "Client Invoicing in INR",
         description:
-          "Keep project discussions, status updates, and departmental handoffs connected directly to the tasks and people involved.",
+          "Generate itemized INR client invoices, track milestone billing statuses, and manage GST-compliant subscription and service records.",
         icon: "Database",
       },
       {
         title: "Role-Based Access Control",
         description:
-          "Separate permissions cleanly across administrators, HR managers, team leads, and employees to protect sensitive HR and payroll data.",
+          "Separate permissions cleanly across administrators, HR managers, project leads, QA engineers, and billing contacts.",
         icon: "ShieldCheck",
       },
     ],
     modules: [
       {
-        name: "Tasks & Issue Tracking",
-        detail: "Assign tasks, log bugs, prioritize backlogs, and review team progress.",
+        name: "Project & QA Tracking",
+        detail: "Assign tasks, log QA defects, prioritize sprints, and monitor delivery status.",
       },
       {
         name: "HRMS Directory & Attendance",
         detail: "Maintain employee profiles, attendance logs, and leave approval flows.",
       },
       {
-        name: "Payroll Management",
-        detail: "Structured payroll processing with clear records and role-restricted access.",
+        name: "Payroll & Team Operations",
+        detail: "Structured monthly payroll workflows with restricted administrative access.",
       },
       {
-        name: "Collaboration & Notifications",
-        detail: "Keep teams aligned on ownership, deadlines, and cross-functional updates.",
+        name: "Client Invoicing & Billing (INR)",
+        detail: "Create INR invoices, track payment status, and reconcile client retainers and milestones.",
       },
     ],
     techStack: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
     status: "Live Platform",
     highlights: [
-      "Designed, built, and actively operated by Dhruvi Software Solutions",
-      "Combines HRMS, payroll, task management, and bug tracking in one workspace",
+      "Live B2B SaaS platform operated in-house by Dhruvi Software Solutions",
+      "Combines project management, HR/payroll, QA tracking, and client invoicing in INR",
+      "Transparent monthly INR plans starting at ₹1,499/month (+ GST)",
       "Accessible directly at www.neojan.com",
-      "Continuously maintained and improved in production",
     ],
     externalUrl: "https://www.neojan.com",
-    schemaType: "SoftwareApplication",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web-based",
-  },
-  {
-    id: "talentgate",
-    slug: "talentgate",
-    name: "Talentgate",
-    badge: "In Development · Launching Soon",
-    tagline: "People · Opportunities · Growth",
-    description:
-      "An upcoming HR and recruitment platform built to help hiring teams organize job openings, track candidates across visual pipelines, and structure interview evaluations.",
-    fullDescription:
-      "Talentgate is Dhruvi Software Solutions' upcoming recruitment and applicant tracking suite. Engineered to replace scattered email inboxes and spreadsheets, it combines visual Kanban hiring pipelines, resume skill indexing, collaborative interview scorecards, and candidate status notifications.",
-    category: "Recruitment & Applicant Tracking Suite",
-    architectureType: "Multi-Tenant SaaS Web Application",
-    targetAudience: [
-      "HR & Talent Acquisition Teams",
-      "Hiring Managers & Technical Interviewers",
-      "Startups & Scaling Companies",
-    ],
-    keyCapabilities: [
-      {
-        title: "Visual Candidate Pipeline",
-        description:
-          "Move applicants through screening, technical review, and offer stages on a clear Kanban hiring board.",
-        icon: "Kanban",
-      },
-      {
-        title: "Structured Resume Indexing",
-        description:
-          "Organize candidate CVs by skills, role experience, and search keywords so recruiters shortlist faster.",
-        icon: "Sparkles",
-      },
-      {
-        title: "Collaborative Scorecards",
-        description:
-          "Capture consistent interview notes and evaluation rubrics from every interviewer in one candidate record.",
-        icon: "Users",
-      },
-      {
-        title: "Automated Candidate Updates",
-        description:
-          "Send timely status emails and interview scheduling updates without manual copy-pasting.",
-        icon: "Mail",
-      },
-    ],
-    modules: [
-      { name: "Job Listings & Career Portals", detail: "Publish open roles and collect structured candidate applications." },
-      { name: "Resume Search & Tagging", detail: "Filter talent pools by skills, location, and hiring stage." },
-      { name: "Interview Scorecards", detail: "Standardize feedback across technical and HR interview rounds." },
-      { name: "Pipeline Reporting", detail: "Monitor open roles, stage bottlenecks, and hiring activity." },
-    ],
-    techStack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    status: "Launching Soon",
-    highlights: [
-      "Engineered in-house by Dhruvi Software Solutions",
-      "Built on clean multi-workspace SaaS architecture",
-      "Designed for transparent recruiter and interviewer collaboration",
-      "Currently completing pre-launch QA and security testing",
-    ],
+    pricingUrl: "/pricing",
     schemaType: "SoftwareApplication",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web-based",
