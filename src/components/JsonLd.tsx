@@ -1,5 +1,6 @@
 import React from "react";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
+import { companyData } from "@/data/companyData";
 
 export type JsonLdData = Record<string, unknown> | Array<Record<string, unknown>>;
 
@@ -11,7 +12,9 @@ export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }
@@ -19,20 +22,26 @@ export function JsonLd({ data }: JsonLdProps) {
 export const organizationJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: SITE_NAME,
+  name: companyData.tradeName,
+  legalName: companyData.legalEntityName,
   url: SITE_URL,
   logo: `${SITE_URL}/brand-symbol.png`,
   description:
-    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms, and operates its own products Neojan and Talentgate.",
+    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms, and operates Neojan.",
   foundingDate: "2021",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "302, Sainath Nagar, Pocket No. 07, C Cross Road No. 21, MIDC",
+    addressLocality: "Mumbai",
     addressRegion: "Maharashtra",
+    postalCode: "400093",
     addressCountry: "IN",
   },
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "sales",
+    contactType: "customer support",
+    email: companyData.supportEmail,
+    telephone: companyData.supportPhone,
     url: `${SITE_URL}/contact`,
     availableLanguage: ["English"],
   },
@@ -48,6 +57,45 @@ export const websiteJsonLd: Record<string, unknown> = {
     target: `${SITE_URL}/insights?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
+};
+
+export const neojanSoftwareJsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Neojan",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  url: `${SITE_URL}/products/neojan`,
+  description:
+    "B2B SaaS platform for project management, team/HR & payroll operations, QA issue tracking, and client invoicing in INR.",
+  publisher: {
+    "@type": "Organization",
+    name: companyData.tradeName,
+    url: SITE_URL,
+  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Neojan Starter",
+      price: "1499",
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing`,
+    },
+    {
+      "@type": "Offer",
+      name: "Neojan Growth",
+      price: "3999",
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing`,
+    },
+    {
+      "@type": "Offer",
+      name: "Neojan Business",
+      price: "7999",
+      priceCurrency: "INR",
+      url: `${SITE_URL}/pricing`,
+    },
+  ],
 };
 
 export interface BreadcrumbItem {

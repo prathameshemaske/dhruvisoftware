@@ -2,14 +2,14 @@ import React from "react";
 import Link from "next/link";
 import { productsData } from "@/data/productsData";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
-import { NeojanDashboardMockup, TalentgateDashboardMockup } from "@/components/UiMockups";
+import { NeojanDashboardMockup } from "@/components/UiMockups";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Software Products | Neojan & Talentgate",
+  title: "Software Products | Neojan B2B SaaS Platform",
   description:
-    "Explore Neojan (live HRMS, payroll, and task management platform) and Talentgate (upcoming recruitment suite)—designed and operated in-house by Dhruvi Software Solutions.",
+    "Explore Neojan — Dhruvi Software Solutions' live B2B SaaS platform for project management, team/HR & payroll operations, QA tracking, and client invoicing in INR.",
   path: "/products",
 });
 
@@ -27,7 +27,9 @@ export default function ProductsPage() {
             Our Software Products
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Alongside custom client software engineering, we design and operate our own software platforms: Neojan (live at neojan.com) and Talentgate (in pre-launch QA).
+            Alongside active custom software engineering, we operate our live B2B SaaS platform{" "}
+            <strong className="text-slate-900">Neojan</strong> at{" "}
+            <span className="text-slate-800 font-medium">neojan.com</span> with transparent INR pricing.
           </p>
         </div>
 
@@ -80,6 +82,16 @@ export default function ProductsPage() {
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
 
+                    {product.pricingUrl && (
+                      <Link
+                        href={product.pricingUrl}
+                        className="inline-flex items-center px-5 py-3 rounded-lg text-xs sm:text-sm font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors"
+                      >
+                        <span>View INR Pricing</span>
+                        <ArrowRight className="ml-2 h-4 w-4 text-sky-700" />
+                      </Link>
+                    )}
+
                     {product.externalUrl && (
                       <a
                         href={product.externalUrl}
@@ -95,7 +107,7 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="lg:col-span-6">
-                  {product.id === "neojan" ? <NeojanDashboardMockup /> : <TalentgateDashboardMockup />}
+                  <NeojanDashboardMockup />
                 </div>
               </div>
             </div>

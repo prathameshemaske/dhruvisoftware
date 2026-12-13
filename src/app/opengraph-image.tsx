@@ -72,7 +72,7 @@ export default async function OpenGraphImage() {
             }}
           >
             Full-stack React, Next.js, Node.js, React Native & PostgreSQL
-            engineering. Builders of Neojan and Talentgate.
+            engineering. Builders of Neojan.
           </div>
         </div>
 

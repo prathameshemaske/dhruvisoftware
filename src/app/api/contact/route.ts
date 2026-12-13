@@ -1,24 +1,168 @@
 import { NextResponse } from "next/server";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_ORIGIN = "https://www.dhruvisoftwaresolutions.com";
+const MAX_PAYLOAD_BYTES = 16 * 1024; // 16 KB
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 5;
 
-function sanitizeText(value: unknown, maxLength: number): string {
+const ALLOWED_KEYS = new Set([
+  "name",
+  "company",
+  "email",
+  "phone",
+  "projectType",
+  "description",
+  "website",
+]);
+
+const STRICT_EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+const ipRequestLog = new Map<string, number[]>();
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const firstIp = forwarded.split(",")[0]?.trim();
+    if (firstIp) return firstIp;
+  }
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function isRateLimited(ip: string): { limited: boolean; retryAfterSeconds: number } {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MS;
+
+  if (ipRequestLog.size > 5000) {
+    for (const [key, timestamps] of ipRequestLog.entries()) {
+      if (!timestamps.some((t) => t > windowStart)) {
+        ipRequestLog.delete(key);
+      }
+    }
+  }
+
+  const recent = (ipRequestLog.get(ip) || []).filter((ts) => ts > windowStart);
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const oldest = recent[0] ?? now;
+    const retryAfterSeconds = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    ipRequestLog.set(ip, recent);
+    return { limited: true, retryAfterSeconds };
+  }
+
+  recent.push(now);
+  ipRequestLog.set(ip, recent);
+  return { limited: false, retryAfterSeconds: 0 };
+}
+
+function sanitizeSingleLine(value: unknown, maxLength: number): string {
   if (typeof value !== "string") return "";
-  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLength);
+  return value
+    .replace(/[\r\n\u0000-\u001F\u007F]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function sanitizeMultiline(value: unknown, maxLength: number): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .trim()
+    .slice(0, maxLength);
 }
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
-    if (!body || typeof body !== "object") {
+    if (process.env.NODE_ENV === "production") {
+      const origin = request.headers.get("origin");
+      if (origin !== ALLOWED_ORIGIN) {
+        return NextResponse.json(
+          { success: false, message: "Request origin is not permitted." },
+          { status: 403 }
+        );
+      }
+    }
+
+    const contentType = request.headers.get("content-type") || "";
+    if (!contentType.toLowerCase().includes("application/json")) {
+      return NextResponse.json(
+        { success: false, message: "Content-Type must be application/json." },
+        { status: 415 }
+      );
+    }
+
+    const contentLengthHeader = request.headers.get("content-length");
+    if (contentLengthHeader) {
+      const declaredBytes = Number(contentLengthHeader);
+      if (Number.isFinite(declaredBytes) && declaredBytes > MAX_PAYLOAD_BYTES) {
+        return NextResponse.json(
+          { success: false, message: "Request payload exceeds the 16 KB limit." },
+          { status: 413 }
+        );
+      }
+    }
+
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_PAYLOAD_BYTES) {
+      return NextResponse.json(
+        { success: false, message: "Request payload exceeds the 16 KB limit." },
+        { status: 413 }
+      );
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(rawBody);
+    } catch {
       return NextResponse.json(
         { success: false, message: "Invalid JSON payload." },
         { status: 400 }
       );
     }
 
-    // Honeypot check: silently reject automated bot submissions without polluting sheets
-    const honeypot = sanitizeText(body.website, 200);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
+
+    const body = parsed as Record<string, unknown>;
+    const keys = Object.keys(body);
+    for (const key of keys) {
+      if (!ALLOWED_KEYS.has(key)) {
+        return NextResponse.json(
+          { success: false, message: "Unexpected field in request payload." },
+          { status: 400 }
+        );
+      }
+      if (body[key] !== undefined && typeof body[key] !== "string") {
+        return NextResponse.json(
+          { success: false, message: "Invalid field type in request payload." },
+          { status: 400 }
+        );
+      }
+    }
+
+    const clientIp = getClientIp(request);
+    const rateCheck = isRateLimited(clientIp);
+    if (rateCheck.limited) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Too many requests. Please wait a few minutes before submitting again.",
+        },
+        {
+          status: 429,
+          headers: {
+            "Retry-After": String(rateCheck.retryAfterSeconds),
+          },
+        }
+      );
+    }
+
+    // Honeypot check: silently reject automated bot submissions without forwarding
+    const honeypot = sanitizeSingleLine(body.website, 200);
     if (honeypot.length > 0) {
       return NextResponse.json({
         success: true,
@@ -26,12 +170,12 @@ export async function POST(request: Request) {
       });
     }
 
-    const name = sanitizeText(body.name, 120);
-    const company = sanitizeText(body.company, 120);
-    const email = sanitizeText(body.email, 180);
-    const phone = sanitizeText(body.phone, 40);
-    const projectType = sanitizeText(body.projectType, 120) || "Custom Software Development";
-    const description = sanitizeText(body.description, 5000);
+    const name = sanitizeSingleLine(body.name, 100);
+    const company = sanitizeSingleLine(body.company, 100);
+    const email = sanitizeSingleLine(body.email, 150);
+    const phone = sanitizeSingleLine(body.phone, 25);
+    const projectType = sanitizeSingleLine(body.projectType, 100) || "Custom Software Development";
+    const description = sanitizeMultiline(body.description, 2000);
 
     if (name.length < 2) {
       return NextResponse.json(
@@ -40,7 +184,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!EMAIL_REGEX.test(email)) {
+    if (!STRICT_EMAIL_REGEX.test(email)) {
       return NextResponse.json(
         { success: false, message: "Please provide a valid work email address." },
         { status: 400 }
@@ -61,7 +205,6 @@ export async function POST(request: Request) {
     const recipientEmail =
       process.env.CONTACT_RECIPIENT_EMAIL || "prathameshmaske007@gmail.com";
 
-    // Structured multi-line inquiry report block matching website form fields exactly
     const inquiryDetails = [
       "========================================",
       " 📌 NEW WEBSITE PROJECT INQUIRY",
@@ -117,8 +260,8 @@ export async function POST(request: Request) {
       if (gfRes.ok || gfRes.status === 200 || gfRes.status === 302) {
         submittedToGoogle = true;
       }
-    } catch (err) {
-      console.error("Google Form submission error:", err);
+    } catch {
+      console.error("Upstream Google Form delivery failed.");
     }
 
     let submittedToFormSubmit = false;
@@ -143,8 +286,8 @@ export async function POST(request: Request) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Origin: "https://www.dhruvisoftwaresolutions.com",
-          Referer: "https://www.dhruvisoftwaresolutions.com/",
+          Origin: ALLOWED_ORIGIN,
+          Referer: `${ALLOWED_ORIGIN}/`,
         },
         body: JSON.stringify(payload),
       });
@@ -152,8 +295,8 @@ export async function POST(request: Request) {
       if (fsRes.ok) {
         submittedToFormSubmit = true;
       }
-    } catch (err) {
-      console.error("FormSubmit dispatch error:", err);
+    } catch {
+      console.error("Upstream email relay delivery failed.");
     }
 
     if (!submittedToGoogle && !submittedToFormSubmit) {
@@ -170,10 +313,9 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Project inquiry recorded successfully.",
-      provider: submittedToGoogle ? "Google Form" : "Email Relay",
     });
-  } catch (error) {
-    console.error("Error processing contact form:", error);
+  } catch {
+    console.error("Unhandled error processing contact submission.");
     return NextResponse.json(
       { success: false, message: "An error occurred while processing your request." },
       { status: 500 }

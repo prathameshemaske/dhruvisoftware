@@ -16,7 +16,7 @@ export function TechStack() {
               Technologies We Build With Daily
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Rather than claiming dozens of unrelated tools, we specialize in a cohesive TypeScript stack powering Neojan, Talentgate, and client web and mobile platforms.
+              Rather than claiming dozens of unrelated tools, we specialize in a cohesive TypeScript stack powering Neojan and client web and mobile platforms.
             </p>
           </div>
           <Link

@@ -109,7 +109,7 @@ export const insightsData: InsightArticle[] = [
         heading: "The Two Common MVP Failure Modes",
         paragraphs: [
           "Early-stage SaaS teams usually fall into one of two traps: spending six months building secondary features before a single paying user touches the product, or rushing out an unstructured prototype that has to be thrown away as soon as ten companies sign up.",
-          "Because we build and run our own multi-user platforms (Neojan and Talentgate), we treat an MVP as version 1.0 of a real codebase—narrow in feature scope, disciplined in data isolation and permissions.",
+          "Because we build and run our own multi-user SaaS platform (Neojan), we treat an MVP as version 1.0 of a real codebase—narrow in feature scope, disciplined in data isolation and permissions.",
         ],
       },
       {
@@ -135,7 +135,7 @@ export const insightsData: InsightArticle[] = [
     relatedLinks: [
       { label: "Explore MVP Development Services", href: "/services/mvp-development" },
       { label: "Explore SaaS Product Development", href: "/services/saas-development" },
-      { label: "See Talentgate Engineering Case Study", href: "/work/recruitment-platform-scaling" },
+      { label: "Explore Neojan B2B SaaS Platform", href: "/products/neojan" },
     ],
     seoKeywords: [
       "SaaS MVP development guide",

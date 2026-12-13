@@ -19,7 +19,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Software Development Company | Web & Mobile App Development | Dhruvi",
   description:
-    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside Neojan and Talentgate.",
+    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside Neojan.",
   path: "/",
   keywords: [
     "software development company",
@@ -28,7 +28,6 @@ export const metadata = buildMetadata({
     "mobile app development company",
     "SaaS development company",
     "Neojan",
-    "Talentgate",
   ],
 });
 
@@ -72,7 +71,7 @@ export default function HomePage() {
       {/* 3. Custom Software, Web & Mobile Services */}
       <ServicesGrid />
 
-      {/* 4. In-House Products (Neojan & Talentgate) */}
+      {/* 4. In-House Product (Neojan) */}
       <OwnedProductsSection products={productsData} />
 
       {/* 5. Why Choose Dhruvi Software Solutions */}

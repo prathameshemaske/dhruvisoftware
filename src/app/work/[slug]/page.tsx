@@ -43,8 +43,6 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
   const diagramVariant: ArchitectureVariant =
     cs.slug === "supply-chain-automation"
       ? "logistics-sync"
-      : cs.slug === "recruitment-platform-scaling"
-      ? "talentgate-ats"
       : "fintech-modernization";
 
   return (

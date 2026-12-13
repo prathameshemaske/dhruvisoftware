@@ -2,13 +2,10 @@
 
 import React, { useState } from "react";
 import {
-  CheckCircle2,
   ClipboardList,
   Cpu,
   Database,
-  FileText,
   Globe,
-  Kanban,
   LayoutDashboard,
   Lock,
   Users,
@@ -196,85 +193,6 @@ export function NeojanDashboardMockup() {
 
       <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
         Illustrative interface diagram showing Neojan&apos;s HRMS and task capabilities (not a live customer screenshot).
-      </div>
-    </div>
-  );
-}
-
-export function TalentgateDashboardMockup() {
-  return (
-    <div className="w-full rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden text-slate-800 text-xs sm:text-sm font-sans">
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-3 sm:px-4 py-2.5">
-        <div className="flex items-center space-x-1.5 min-w-0">
-          <div className="h-2.5 w-2.5 rounded-full bg-slate-300 shrink-0" />
-          <div className="h-2.5 w-2.5 rounded-full bg-slate-300 shrink-0" />
-          <div className="h-2.5 w-2.5 rounded-full bg-slate-300 shrink-0" />
-          <span className="ml-2 text-[11px] font-mono text-slate-600 truncate">
-            Talentgate · Hiring Pipeline Concept
-          </span>
-        </div>
-        <span className="inline-flex items-center rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 border border-slate-200 shrink-0">
-          Design Illustration
-        </span>
-      </div>
-
-      <div className="p-4 sm:p-6 overflow-x-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 min-w-[540px]">
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-              <span className="font-semibold text-slate-800 flex items-center gap-1.5 text-xs">
-                <Users className="h-3.5 w-3.5 text-slate-600" />
-                <span>Screening</span>
-              </span>
-              <span className="text-[11px] font-mono text-slate-600">Stage 1</span>
-            </div>
-            <div className="p-3 rounded bg-white border border-slate-200 space-y-1.5">
-              <div className="font-semibold text-slate-900 text-xs">Sample Applicant A</div>
-              <div className="text-[11px] text-slate-600">Full-Stack Engineer</div>
-              <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                <FileText className="h-3 w-3 text-sky-700" /> React, Node.js, PostgreSQL
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-              <span className="font-semibold text-sky-800 flex items-center gap-1.5 text-xs">
-                <Kanban className="h-3.5 w-3.5 text-sky-700" />
-                <span>Interview</span>
-              </span>
-              <span className="text-[11px] font-mono text-sky-800">Stage 2</span>
-            </div>
-            <div className="p-3 rounded bg-white border border-sky-200 space-y-1.5">
-              <div className="font-semibold text-slate-900 text-xs">Sample Applicant B</div>
-              <div className="text-[11px] text-slate-600">Backend Developer</div>
-              <div className="text-[11px] text-sky-800 bg-sky-50 px-2 py-1 rounded border border-sky-100 font-medium">
-                Structured Scorecard Attached
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-              <span className="font-semibold text-emerald-800 flex items-center gap-1.5 text-xs">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
-                <span>Decision</span>
-              </span>
-              <span className="text-[11px] font-mono text-emerald-800">Stage 3</span>
-            </div>
-            <div className="p-3 rounded bg-white border border-emerald-200 space-y-1.5">
-              <div className="font-semibold text-slate-900 text-xs">Sample Applicant C</div>
-              <div className="text-[11px] text-slate-600">Product Designer</div>
-              <div className="text-[11px] text-emerald-800 font-medium">
-                Automated Status Notification
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
-        Illustrative interface diagram showing Talentgate&apos;s planned hiring pipeline (launching soon).
       </div>
     </div>
   );

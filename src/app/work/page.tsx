@@ -8,7 +8,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Case Studies & Featured Engineering Work",
   description:
-    "Explore Dhruvi Software Solutions' case studies across multi-location logistics software, Talentgate SaaS engineering, and zero-downtime financial portal modernization.",
+    "Explore Dhruvi Software Solutions' case studies across multi-location logistics software and zero-downtime financial portal modernization.",
   path: "/work",
 });
 

@@ -5,14 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { ProductItem } from "@/data/productsData";
-import { NeojanDashboardMockup, TalentgateDashboardMockup } from "@/components/UiMockups";
+import { NeojanDashboardMockup } from "@/components/UiMockups";
 
 interface ProductSectionProps {
   products: ProductItem[];
 }
 
 export function OwnedProductsSection({ products }: ProductSectionProps) {
-  const [selectedProduct, setSelectedProduct] = useState<string>("neojan");
+  const [selectedProduct, setSelectedProduct] = useState<string>(products[0]?.id || "neojan");
 
   return (
     <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
@@ -21,44 +21,44 @@ export function OwnedProductsSection({ products }: ProductSectionProps) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-semibold text-sky-700 uppercase tracking-wider">
-              In-House Software Products
+              In-House Software Platform
             </p>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-              We Also Build &amp; Operate Our Own Platforms
+              We Also Build &amp; Operate Our Own SaaS Platform
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Running our own software products—Neojan (live HRMS and task management) and Talentgate (upcoming recruitment suite)—keeps our engineering rooted in real daily usability and reliability.
+              Running our own live B2B SaaS platform—Neojan (projects, HRMS, payroll, QA tracking, and INR invoicing)—keeps our engineering rooted in real daily usability and reliability.
             </p>
           </div>
 
           {/* Product Switcher */}
-          <div className="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-xs w-fit">
-            {products.map((prod) => (
-              <button
-                key={prod.id}
-                type="button"
-                onClick={() => setSelectedProduct(prod.id)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                  selectedProduct === prod.id
-                    ? "bg-sky-700 text-white"
-                    : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
-                }`}
-              >
-                <span>{prod.name}</span>
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+          {products.length > 1 && (
+            <div className="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-xs w-fit">
+              {products.map((prod) => (
+                <button
+                  key={prod.id}
+                  type="button"
+                  onClick={() => setSelectedProduct(prod.id)}
+                  className={`flex items-center space-x-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                     selectedProduct === prod.id
-                      ? "bg-sky-800 text-sky-100"
-                      : prod.id === "neojan"
-                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                      : "bg-amber-50 text-amber-800 border border-amber-200"
+                      ? "bg-sky-700 text-white"
+                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
-                  {prod.id === "neojan" ? "Live" : "Launching Soon"}
-                </span>
-              </button>
-            ))}
-          </div>
+                  <span>{prod.name}</span>
+                  <span
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                      selectedProduct === prod.id
+                        ? "bg-sky-800 text-sky-100"
+                        : "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                    }`}
+                  >
+                    Live
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Active Product Detail */}
@@ -73,13 +73,7 @@ export function OwnedProductsSection({ products }: ProductSectionProps) {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 <div className="lg:col-span-6 space-y-5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold border ${
-                        prod.id === "neojan"
-                          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                          : "bg-amber-50 text-amber-800 border-amber-200"
-                      }`}
-                    >
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200">
                       {prod.badge}
                     </span>
                     <span className="text-xs text-slate-600 font-medium">{prod.category}</span>
@@ -87,7 +81,7 @@ export function OwnedProductsSection({ products }: ProductSectionProps) {
 
                   <div className="flex items-start space-x-3.5">
                     <Image
-                      src={prod.id === "neojan" ? "/neojan-icon.png" : "/talentgate-icon.png"}
+                      src="/neojan-icon.png"
                       alt={`${prod.name} icon`}
                       width={48}
                       height={48}
@@ -135,6 +129,16 @@ export function OwnedProductsSection({ products }: ProductSectionProps) {
                       <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                     </Link>
 
+                    {prod.pricingUrl && (
+                      <Link
+                        href={prod.pricingUrl}
+                        className="inline-flex items-center px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors"
+                      >
+                        <span>View INR Pricing</span>
+                        <ArrowRight className="ml-2 h-4 w-4 text-sky-700" />
+                      </Link>
+                    )}
+
                     {prod.externalUrl && (
                       <a
                         href={prod.externalUrl}
@@ -150,7 +154,7 @@ export function OwnedProductsSection({ products }: ProductSectionProps) {
                 </div>
 
                 <div className="lg:col-span-6">
-                  {prod.id === "neojan" ? <NeojanDashboardMockup /> : <TalentgateDashboardMockup />}
+                  <NeojanDashboardMockup />
                 </div>
               </div>
             </div>

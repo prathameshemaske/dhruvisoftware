@@ -26,7 +26,7 @@ export default function TechnologiesPage() {
             Core Engineering Technologies
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            We specialize in a focused, production-tested JavaScript/TypeScript and PostgreSQL stack—used every day across Neojan, Talentgate, and client platforms.
+            We specialize in a focused, production-tested JavaScript/TypeScript and PostgreSQL stack—used every day across Neojan and client platforms.
           </p>
         </div>
 

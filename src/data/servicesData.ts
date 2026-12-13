@@ -360,7 +360,6 @@ export const servicesData: ServiceItem[] = [
     relatedServiceSlugs: ["custom-software-development", "saas-development", "software-modernization"],
     relatedCaseStudySlugs: [
       "supply-chain-automation",
-      "recruitment-platform-scaling",
       "fintech-portal-modernization",
     ],
     relatedIndustrySlugs: ["finance", "logistics", "hr-and-recruitment", "saas-and-startups"],
@@ -407,7 +406,7 @@ export const servicesData: ServiceItem[] = [
     shortDesc:
       "Turn software concepts into reliable multi-tenant SaaS web applications with workspace isolation and subscription billing.",
     fullDesc:
-      "Because Dhruvi Software Solutions builds and operates its own SaaS products (Neojan and Talentgate), we understand the practical engineering challenges of launching and maintaining subscription software—from multi-workspace data isolation and role permissions to Stripe billing and smooth customer onboarding.",
+      "Because Dhruvi Software Solutions builds and operates its own live B2B SaaS product (Neojan), we understand the practical engineering challenges of launching and maintaining subscription software—from multi-workspace data isolation and role permissions to Stripe/Razorpay billing and smooth customer onboarding.",
     icon: "Cloud",
     problemsSolved: [
       {
@@ -463,7 +462,7 @@ export const servicesData: ServiceItem[] = [
     ],
     technologies: ["Next.js", "React", "Node.js", "TypeScript", "PostgreSQL", "Stripe API"],
     relatedServiceSlugs: ["mvp-development", "web-application-development", "product-engineering"],
-    relatedCaseStudySlugs: ["recruitment-platform-scaling"],
+    relatedCaseStudySlugs: ["fintech-portal-modernization"],
     relatedIndustrySlugs: ["saas-and-startups", "hr-and-recruitment"],
     relatedTechnologySlugs: ["nextjs", "typescript", "postgresql", "nodejs"],
     relatedInsightSlugs: ["saas-mvp-development-guide", "react-vs-nextjs-for-web-applications"],
@@ -550,7 +549,7 @@ export const servicesData: ServiceItem[] = [
     ],
     technologies: ["Next.js", "React Native", "Node.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
     relatedServiceSlugs: ["saas-development", "ui-ux-design", "mobile-app-development"],
-    relatedCaseStudySlugs: ["recruitment-platform-scaling"],
+    relatedCaseStudySlugs: ["supply-chain-automation"],
     relatedIndustrySlugs: ["saas-and-startups"],
     relatedTechnologySlugs: ["nextjs", "react-native", "typescript"],
     relatedInsightSlugs: ["saas-mvp-development-guide", "cross-platform-mobile-app-development-guide"],
@@ -579,7 +578,7 @@ export const servicesData: ServiceItem[] = [
     shortDesc:
       "Full-lifecycle product design, engineering, QA, cloud deployment, and iterative feature delivery.",
     fullDesc:
-      "Shipping version 1 is only the beginning of a software product. We partner with founders and product teams across the full lifecycle—architecture planning, UI systems, automated quality checks, cloud deployment, and continuous post-launch iterations informed by our own experience operating Neojan and Talentgate.",
+      "Shipping version 1 is only the beginning of a software product. We partner with founders and product teams across the full lifecycle—architecture planning, UI systems, automated quality checks, cloud deployment, and continuous post-launch iterations informed by our own experience operating Neojan.",
     icon: "Cpu",
     problemsSolved: [
       {
@@ -621,7 +620,7 @@ export const servicesData: ServiceItem[] = [
     ],
     technologies: ["React", "Next.js", "Node.js", "TypeScript", "Python", "Docker", "PostgreSQL"],
     relatedServiceSlugs: ["saas-development", "ui-ux-design", "maintenance-support"],
-    relatedCaseStudySlugs: ["recruitment-platform-scaling", "supply-chain-automation"],
+    relatedCaseStudySlugs: ["supply-chain-automation"],
     relatedIndustrySlugs: ["saas-and-startups", "hr-and-recruitment"],
     relatedTechnologySlugs: ["nextjs", "react", "typescript", "postgresql"],
     relatedInsightSlugs: ["saas-mvp-development-guide", "react-vs-nextjs-for-web-applications"],
@@ -991,7 +990,7 @@ export const servicesData: ServiceItem[] = [
     ],
     technologies: ["Figma", "Tailwind CSS", "React", "TypeScript"],
     relatedServiceSlugs: ["web-application-development", "mobile-app-development", "mvp-development"],
-    relatedCaseStudySlugs: ["recruitment-platform-scaling"],
+    relatedCaseStudySlugs: ["fintech-portal-modernization"],
     relatedIndustrySlugs: ["saas-and-startups", "hr-and-recruitment"],
     relatedTechnologySlugs: ["react", "nextjs", "react-native"],
     relatedInsightSlugs: ["saas-mvp-development-guide"],

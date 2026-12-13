@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside our products Neojan and Talentgate.",
+    "Dhruvi Software Solutions builds custom software, web applications, mobile apps, and SaaS platforms for growing businesses worldwide, alongside our live SaaS product Neojan.",
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   openGraph: {

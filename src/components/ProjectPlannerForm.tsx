@@ -343,8 +343,8 @@ export function ProjectPlannerForm({
                       <option value="Enterprise Software Development">Enterprise Software Development</option>
                       <option value="Software Modernization">Legacy Software Modernization</option>
                       <option value="API & System Integration">API &amp; System Integration</option>
-                      <option value="Talentgate Early Access / Product Inquiry">
-                        Talentgate / Neojan Product Inquiry
+                      <option value="Neojan SaaS / Product Inquiry">
+                        Neojan B2B SaaS / Product Inquiry
                       </option>
                     </select>
                   </div>

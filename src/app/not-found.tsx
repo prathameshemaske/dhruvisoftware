@@ -51,7 +51,7 @@ export default function NotFound() {
             className="p-3.5 rounded-lg bg-white border border-slate-200 hover:border-sky-700 shadow-xs text-xs font-semibold text-slate-900 flex items-center gap-2"
           >
             <Sparkles className="h-4 w-4 text-sky-700" />
-            <span>Neojan &amp; Talentgate</span>
+            <span>Neojan SaaS Platform</span>
           </Link>
           <Link
             href="/contact"

@@ -19,13 +19,9 @@ export function HeroSection() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Dhruvi Software Solutions partners with startups and established companies globally to build custom business software, Next.js web applications, React Native mobile apps, and multi-tenant SaaS platforms—informed by running our own products,{" "}
+              Dhruvi Software Solutions partners with startups and established companies globally to build custom business software, Next.js web applications, React Native mobile apps, and multi-tenant SaaS platforms—informed by running our own B2B SaaS platform,{" "}
               <Link href="/products/neojan" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-800">
                 Neojan
-              </Link>{" "}
-              and{" "}
-              <Link href="/products/talentgate" className="font-semibold text-sky-700 underline underline-offset-4 hover:text-sky-800">
-                Talentgate
               </Link>
               .
             </p>
@@ -55,7 +51,7 @@ export function HeroSection() {
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0" />
-                <span>Builders of Neojan &amp; Talentgate</span>
+                <span>Creators of Neojan SaaS</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0" />

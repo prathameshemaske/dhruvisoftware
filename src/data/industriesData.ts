@@ -92,10 +92,10 @@ export const industriesData: IndustryItem[] = [
     name: "HR & Recruitment",
     seoTitle: "HR & Recruitment Software Development",
     seoDescription:
-      "Custom HRMS, payroll portals, and applicant tracking software engineered by the creators of Neojan and Talentgate.",
+      "Custom HRMS, payroll portals, and applicant tracking software engineered by the creators of Neojan.",
     headline: "HRMS, Payroll & Applicant Tracking Software Engineering",
     intro:
-      "Because Dhruvi Software Solutions builds and operates Neojan (HRMS, payroll, and task management) and Talentgate (applicant tracking and hiring pipelines), we bring direct product experience to HR portals, onboarding systems, and recruitment platforms.",
+      "Because Dhruvi Software Solutions builds and operates Neojan (our live B2B SaaS for project management, HRMS, payroll, QA tracking, and client invoicing), we bring direct product experience to HR portals, onboarding systems, and recruitment platforms.",
     problems: [
       {
         title: "Disconnected HR, Attendance & Task Tools",
@@ -133,14 +133,9 @@ export const industriesData: IndustryItem[] = [
     technologies: ["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL"],
     proofLinks: [
       {
-        label: "Neojan — Live HRMS & Task Management Platform",
+        label: "Neojan — Live B2B SaaS, HRMS & Invoicing Platform",
         href: "/products/neojan",
-        note: "In-house product managing HR, payroll, tasks, and team collaboration.",
-      },
-      {
-        label: "Talentgate — Applicant Tracking Suite",
-        href: "/work/recruitment-platform-scaling",
-        note: "In-house SaaS engineering case study covering Kanban pipelines and scorecards.",
+        note: "In-house product managing projects, HR, payroll, QA tracking, and INR invoicing.",
       },
     ],
     relatedServiceSlugs: [
@@ -155,9 +150,9 @@ export const industriesData: IndustryItem[] = [
           "We do both — building tailored internal HR/onboarding portals when off-the-shelf suites do not match your policies, and integrating with existing payroll or calendar tools via APIs.",
       },
       {
-        question: "Can we evaluate Neojan or Talentgate for our own team?",
+        question: "Can we evaluate Neojan for our own team?",
         answer:
-          "Yes. Neojan is live at www.neojan.com, and you can request early launch updates for Talentgate via our contact page.",
+          "Yes. Neojan is live at www.neojan.com with transparent INR plans available on our Pricing page.",
       },
     ],
   },
@@ -276,14 +271,9 @@ export const industriesData: IndustryItem[] = [
     technologies: ["Next.js", "React", "React Native", "Node.js", "TypeScript", "PostgreSQL"],
     proofLinks: [
       {
-        label: "Neojan — Live SaaS HRMS & Task Platform",
+        label: "Neojan — Live B2B SaaS & Operations Platform",
         href: "/products/neojan",
-        note: "In-house SaaS product built and maintained by Dhruvi.",
-      },
-      {
-        label: "Talentgate — Multi-Tenant Recruitment Suite",
-        href: "/products/talentgate",
-        note: "Upcoming in-house SaaS product.",
+        note: "Live multi-tenant SaaS product built and maintained by Dhruvi.",
       },
     ],
     relatedServiceSlugs: [

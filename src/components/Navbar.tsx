@@ -236,32 +236,7 @@ export function Navbar() {
                           </span>
                         </div>
                         <p className="text-xs text-slate-600 line-clamp-1">
-                          Modern HRMS & Task Management
-                        </p>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/products/talentgate"
-                      onClick={closeMenus}
-                      className="flex items-start space-x-3 p-2.5 rounded-lg hover:bg-slate-50 transition-colors group"
-                    >
-                      <Image
-                        src="/talentgate-icon.png"
-                        alt="Talentgate"
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 rounded-lg object-contain border border-slate-200 shrink-0"
-                      />
-                      <div>
-                        <div className="font-semibold text-sm text-slate-900 group-hover:text-sky-700 flex items-center gap-1.5">
-                          <span>Talentgate</span>
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
-                            Launching Soon
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-600 line-clamp-1">
-                          Recruitment & Applicant Tracking
+                          B2B Project, HRMS, QA &amp; Invoicing
                         </p>
                       </div>
                     </Link>
@@ -322,6 +297,18 @@ export function Navbar() {
               }`}
             >
               About
+            </Link>
+
+            <Link
+              href="/pricing"
+              onClick={closeMenus}
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                pathname === "/pricing"
+                  ? "text-sky-800 bg-sky-50"
+                  : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+              }`}
+            >
+              Pricing
             </Link>
           </nav>
 
@@ -393,14 +380,7 @@ export function Navbar() {
               onClick={closeMenus}
               className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-md"
             >
-              Neojan — HRMS & Task Management
-            </Link>
-            <Link
-              href="/products/talentgate"
-              onClick={closeMenus}
-              className="block px-3 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 rounded-md"
-            >
-              Talentgate — Recruitment Suite (Launching Soon)
+              Neojan — B2B SaaS (Live)
             </Link>
           </div>
 
@@ -439,6 +419,13 @@ export function Navbar() {
               className="block px-3 py-2 text-sm text-slate-800 hover:bg-slate-50 rounded-md font-medium"
             >
               About Us
+            </Link>
+            <Link
+              href="/pricing"
+              onClick={closeMenus}
+              className="block px-3 py-2 text-sm text-slate-800 hover:bg-slate-50 rounded-md font-medium"
+            >
+              Pricing (INR)
             </Link>
             <Link
               href="/contact"
