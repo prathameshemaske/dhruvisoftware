@@ -41,7 +41,7 @@ export const organizationJsonLd: Record<string, unknown> = {
     "@type": "ContactPoint",
     contactType: "customer support",
     email: companyData.supportEmail,
-    telephone: companyData.supportPhone,
+    ...(companyData.supportPhone ? { telephone: companyData.supportPhone } : {}),
     url: `${SITE_URL}/contact`,
     availableLanguage: ["English"],
   },

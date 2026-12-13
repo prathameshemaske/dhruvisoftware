@@ -35,10 +35,10 @@ export default function TermsPage() {
               These Terms &amp; Conditions (&ldquo;Terms&rdquo;) govern your access to and use of{" "}
               <strong className="text-slate-900">www.dhruvisoftwaresolutions.com</strong>, our{" "}
               <strong className="text-slate-900">Neojan</strong> SaaS platform, and custom software development services provided by{" "}
-              <strong className="text-slate-900">{companyData.tradeName}</strong>, a{" "}
-              <strong className="text-slate-900">{companyData.entityType}</strong> owned by{" "}
-              <strong className="text-slate-900">{companyData.legalEntityName}</strong>, having its registered office at{" "}
-              {companyData.registeredAddress}.
+              <strong className="text-slate-900">
+                {companyData.tradeName} ({companyData.entityType})
+              </strong>
+              , having its registered office at {companyData.registeredAddress}.
             </p>
           </header>
 
@@ -117,7 +117,7 @@ export default function TermsPage() {
             <section className="space-y-2 border-t border-slate-200 pt-6 text-sm text-slate-600">
               <h2 className="text-base font-bold text-slate-900">8. Contact for Legal &amp; Billing Notices</h2>
               <p>
-                {companyData.tradeName} ({companyData.entityType} · Proprietor: {companyData.legalEntityName})
+                {companyData.tradeName} ({companyData.entityType})
                 <br />
                 {companyData.registeredAddress}
                 <br />
@@ -125,10 +125,16 @@ export default function TermsPage() {
                 <a href={`mailto:${companyData.supportEmail}`} className="text-sky-700 font-semibold hover:underline">
                   {companyData.supportEmail}
                 </a>{" "}
-                · Phone:{" "}
-                <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
-                  {companyData.supportPhone}
-                </a>
+                ({companyData.businessHours} · {companyData.responseSla})
+                {companyData.supportPhone && (
+                  <>
+                    {" "}
+                    · Phone:{" "}
+                    <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
+                      {companyData.supportPhone}
+                    </a>
+                  </>
+                )}
               </p>
             </section>
           </div>

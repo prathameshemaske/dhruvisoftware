@@ -57,9 +57,8 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                 <Building2 className="h-4 w-4 text-sky-700 shrink-0" />
                 <span>Legal Business Details</span>
               </div>
-              <p className="font-semibold text-slate-900">{companyData.tradeName}</p>
-              <p className="text-slate-600">
-                {companyData.legalEntityName} — {companyData.entityType}
+              <p className="font-semibold text-slate-900">
+                {companyData.tradeName} ({companyData.entityType})
               </p>
               <div className="flex items-start gap-2 text-slate-600 pt-1">
                 <MapPin className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
@@ -86,16 +85,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   {companyData.supportEmail}
                 </a>
               </div>
-              <div>
-                <span className="text-slate-500 block text-xs">Business Phone</span>
-                <a
-                  href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-1.5 font-semibold text-slate-900 hover:text-sky-700"
-                >
-                  <Phone className="h-3.5 w-3.5 text-sky-700 shrink-0" />
-                  <span>{companyData.supportPhone}</span>
-                </a>
-              </div>
+              {companyData.supportPhone && (
+                <div>
+                  <span className="text-slate-500 block text-xs">Business Phone</span>
+                  <a
+                    href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-1.5 font-semibold text-slate-900 hover:text-sky-700"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-sky-700 shrink-0" />
+                    <span>{companyData.supportPhone}</span>
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2.5">

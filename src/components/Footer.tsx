@@ -45,15 +45,17 @@ export function Footer() {
                   {companyData.supportEmail}
                 </a>
               </div>
-              <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-sky-400 shrink-0" />
-                <a
-                  href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`}
-                  className="hover:text-white transition-colors"
-                >
-                  {companyData.supportPhone}
-                </a>
-              </div>
+              {companyData.supportPhone && (
+                <div className="flex items-center space-x-2">
+                  <Phone className="h-4 w-4 text-sky-400 shrink-0" />
+                  <a
+                    href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`}
+                    className="hover:text-white transition-colors"
+                  >
+                    {companyData.supportPhone}
+                  </a>
+                </div>
+              )}
               <div className="pt-0.5">
                 <Link
                   href="/contact"
@@ -218,7 +220,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} {companyData.tradeName} (Proprietor: {companyData.legalEntityName}). All rights reserved.
+            © {new Date().getFullYear()} {companyData.tradeName} ({companyData.entityType}). All rights reserved.
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <span>{companyData.entityType} · Mumbai, India</span>

@@ -32,8 +32,11 @@ export default function PrivacyPage() {
               Last Updated: December 13, 2026
             </p>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
-              This Privacy Policy explains how <strong className="text-slate-900">{companyData.tradeName}</strong> ({companyData.entityType}, Proprietor:{" "}
-              <strong className="text-slate-900">{companyData.legalEntityName}</strong>) collects, uses, stores, and protects personal and business information when you visit{" "}
+              This Privacy Policy explains how{" "}
+              <strong className="text-slate-900">
+                {companyData.tradeName} ({companyData.entityType})
+              </strong>{" "}
+              collects, uses, stores, and protects personal and business information when you visit{" "}
               <strong>www.dhruvisoftwaresolutions.com</strong>, submit an inquiry, use <strong>Neojan</strong>, or complete INR payments.
             </p>
           </header>
@@ -82,7 +85,7 @@ export default function PrivacyPage() {
               </p>
               <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1.5">
                 <p>
-                  <strong className="text-slate-900">Grievance Officer:</strong> {companyData.legalEntityName} (Proprietor, {companyData.tradeName})
+                  <strong className="text-slate-900">Grievance Officer:</strong> Grievance Officer — {companyData.tradeName}
                 </p>
                 <p>
                   <strong className="text-slate-900">Registered Address:</strong> {companyData.registeredAddress}
@@ -92,10 +95,16 @@ export default function PrivacyPage() {
                   <a href={`mailto:${companyData.supportEmail}`} className="text-sky-700 font-semibold hover:underline">
                     {companyData.supportEmail}
                   </a>{" "}
-                  · <strong className="text-slate-900">Phone:</strong>{" "}
-                  <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
-                    {companyData.supportPhone}
-                  </a>
+                  ({companyData.businessHours})
+                  {companyData.supportPhone && (
+                    <>
+                      {" "}
+                      · <strong className="text-slate-900">Phone:</strong>{" "}
+                      <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
+                        {companyData.supportPhone}
+                      </a>
+                    </>
+                  )}
                 </p>
                 <p>
                   <strong className="text-slate-900">Resolution Timeline:</strong> Grievances are acknowledged within <strong>24 business hours</strong> and resolved within <strong>15 working days</strong>. See also our{" "}

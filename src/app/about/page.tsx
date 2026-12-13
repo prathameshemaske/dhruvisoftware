@@ -29,9 +29,11 @@ export default function AboutPage() {
               Software Built by Engineers Who Run Real Products
             </h1>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              {companyData.tradeName} is a {companyData.entityType} owned by{" "}
-              <strong className="text-slate-900">{companyData.legalEntityName}</strong> and headquartered at{" "}
-              {companyData.registeredAddress}. Founded in {companyData.foundingYear}, we operate{" "}
+              <strong className="text-slate-900">
+                {companyData.tradeName} ({companyData.entityType})
+              </strong>{" "}
+              is headquartered at {companyData.registeredAddress}. Founded in{" "}
+              {companyData.foundingYear}, we operate{" "}
               <Link href="/products/neojan" className="text-sky-700 font-semibold hover:underline">
                 Neojan
               </Link>{" "}
@@ -63,7 +65,7 @@ export default function AboutPage() {
                 {companyData.tradeName} · Since {companyData.foundingYear}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                {companyData.entityType} · Proprietor: {companyData.legalEntityName}. Operating from MIDC, Andheri East, Mumbai, Maharashtra ({companyData.registeredAddress}).
+                {companyData.entityType} · Operating from MIDC, Andheri East, Mumbai, Maharashtra ({companyData.registeredAddress}). Support: {companyData.supportEmail} ({companyData.businessHours} · {companyData.responseSla}).
               </p>
             </div>
 

@@ -27,7 +27,7 @@ export interface CompanyInfo {
 export const companyData: CompanyInfo = {
   name: "Dhruvi Software Solutions",
   tradeName: "Dhruvi Software Solutions",
-  legalEntityName: "[ACTUAL_PROPRIETOR_NAME]", // TODO: replace locally with exact proprietor name from PAN/GST
+  legalEntityName: "Dhruvi Software Solutions",
   entityType: "Sole Proprietorship",
   tagline: "Building a Brighter Digital Tomorrow",
   shortDescription:
@@ -39,7 +39,7 @@ export const companyData: CompanyInfo = {
   registeredAddress:
     "302, Sainath Nagar, Pocket No. 07, C Cross Road No. 21, MIDC, Mumbai, Maharashtra 400093, India",
   supportEmail: "contact@dhruvisoftwaresolutions.com",
-  supportPhone: "+91-XXXXXXXXXX", // TODO: replace locally with live business phone
+  supportPhone: "",
   businessHours: "Monday – Friday, 10:00 AM – 6:30 PM IST",
   responseSla: "Within 24 business hours (billing/dispute resolution within 2–3 business days)",
   contactNote: "Project & product enquiries — response within 24 business hours.",

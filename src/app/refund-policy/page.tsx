@@ -33,8 +33,10 @@ export default function RefundPolicyPage() {
             </p>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
               This Refund &amp; Cancellation Policy applies to all subscriptions and milestone invoice payments made in INR to{" "}
-              <strong className="text-slate-900">{companyData.tradeName}</strong> ({companyData.entityType}, Proprietor:{" "}
-              <strong className="text-slate-900">{companyData.legalEntityName}</strong>), including{" "}
+              <strong className="text-slate-900">
+                {companyData.tradeName} ({companyData.entityType})
+              </strong>
+              , including{" "}
               <strong>Neojan</strong> SaaS plans and custom software development services.
             </p>
           </header>
@@ -95,15 +97,24 @@ export default function RefundPolicyPage() {
             <section className="space-y-2 border-t border-slate-200 pt-6 text-sm text-slate-600">
               <h2 className="text-base font-bold text-slate-900">5. Support &amp; Cancellation Contact</h2>
               <p>
+                <strong className="text-slate-900">
+                  {companyData.tradeName} ({companyData.entityType})
+                </strong>
+                <br />
                 Email:{" "}
                 <a href={`mailto:${companyData.supportEmail}`} className="text-sky-700 font-semibold hover:underline">
                   {companyData.supportEmail}
                 </a>{" "}
-                · Phone:{" "}
-                <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
-                  {companyData.supportPhone}
-                </a>{" "}
-                ({companyData.businessHours})
+                ({companyData.businessHours} · {companyData.responseSla})
+                {companyData.supportPhone && (
+                  <>
+                    {" "}
+                    · Phone:{" "}
+                    <a href={`tel:${companyData.supportPhone.replace(/\s+/g, "")}`} className="text-sky-700 font-semibold hover:underline">
+                      {companyData.supportPhone}
+                    </a>
+                  </>
+                )}
                 <br />
                 Registered Office: {companyData.registeredAddress}
                 <br />
