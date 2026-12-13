@@ -256,7 +256,7 @@ export function BugReportGeneratorTool() {
             Track QA Bugs, Sprints &amp; Client Invoicing Together in Neojan
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Move beyond copy-pasted bug docs—assign severity queues, sprint owners, payroll, and INR invoices in one workspace starting at ₹1,499/month.
+            Move beyond copy-pasted bug docs—track bugs on the free Neojan Starter plan (₹0/month up to 5 users) or upgrade to Growth at ₹2,499/month (+ 18% GST) for sprints, HR approvals, and GST invoicing.
           </p>
         </div>
         <Link

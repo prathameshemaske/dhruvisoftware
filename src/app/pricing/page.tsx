@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Code2, CreditCard, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code2, CreditCard, ShieldCheck, Wrench } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd, buildFaqJsonLd, neojanSoftwareJsonLd } from "@/components/JsonLd";
@@ -8,87 +8,70 @@ import { companyData } from "@/data/companyData";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Pricing in INR | Neojan SaaS & Custom Software Development",
+  title: "Pricing in INR | Neojan SaaS, QA Retainers & Custom Software",
   description:
-    "Transparent INR pricing for Neojan B2B SaaS plans and custom software development by Dhruvi Software Solutions. Pay online via Razorpay (UPI, Cards, Net Banking).",
+    "Live INR pricing for Neojan SaaS (Starter ₹0/month up to 5 users, Growth ₹2,499/month up to 15 users) and QA Automation & Managed Support Retainers by Dhruvi Software Solutions.",
   path: "/pricing",
 });
 
-// TODO: Confirm final INR tier figures, GSTIN status, and wire live Razorpay Checkout / Payment Link URLs once merchant onboarding completes.
 const neojanPlans = [
   {
-    name: "Neojan Starter",
-    price: "₹1,499",
+    name: "Neojan Starter Plan",
+    tierBadge: "Free Tier · Up to 5 Users",
+    price: "₹0",
     cadence: "/ month",
+    subnote: "Up to 5 users · Free Tier",
     description:
-      "For small teams centralizing project delivery, QA bug tracking, and client invoicing in INR.",
+      "Get small product and operations teams running cleanly on projects, basic attendance logs, chat, and bug tracking.",
     featured: false,
-    ctaLabel: "Subscribe to Neojan Starter",
-    href: "/contact?service=Neojan%20Starter%20(%E2%82%B91%2C499%2Fmonth)",
+    ctaLabel: "Start with Neojan Starter",
+    href: "/contact?service=Neojan%20Starter%20Plan%20(%E2%82%B90%2Fmonth)",
     features: [
-      "Up to 10 workspace users",
-      "Project & milestone management",
-      "QA issue & bug severity tracking",
-      "GST-ready client invoicing in INR",
-      "Email & standard ticket support",
+      "Projects & Kanban / List Task Management (up to 2 active projects)",
+      "Time Tracking & Basic Attendance Logs",
+      "Team Chat & Internal Announcements",
+      "Basic Bug Tracking",
     ],
   },
   {
-    name: "Neojan Growth",
-    price: "₹3,999",
+    name: "Neojan Growth Plan",
+    tierBadge: "Up to 15 Users · ₹199 / extra user",
+    price: "₹2,499",
     cadence: "/ month",
+    subnote: "Up to 15 users; ₹199 / additional user (+ 18% GST)",
     description:
-      "For scaling agencies and software teams uniting projects, QA, HR records, and monthly payroll.",
+      "Built for growing agencies and software companies combining sprints, HR workflows, CRM proposals, and GST client invoicing.",
     featured: true,
     ctaLabel: "Subscribe to Neojan Growth",
-    href: "/contact?service=Neojan%20Growth%20(%E2%82%B93%2C999%2Fmonth)",
+    href: "/contact?service=Neojan%20Growth%20Plan%20(%E2%82%B92%2C499%2Fmonth)",
     features: [
-      "Up to 35 workspace users",
-      "Everything in Neojan Starter",
-      "Team HR directory, leave & attendance",
-      "Monthly payroll operations & exports",
-      "Priority business-hour support",
-    ],
-  },
-  {
-    name: "Neojan Business",
-    price: "Starting at ₹7,999",
-    cadence: "/ month",
-    description:
-      "For larger organizations requiring unlimited project spaces, custom user tiers, and onboarding SLA.",
-    featured: false,
-    ctaLabel: "Request Neojan Business",
-    href: "/contact?service=Neojan%20Business%20(Custom%20INR%20Tier)",
-    features: [
-      "Unlimited projects & client portals",
-      "Custom user seat & role permissions",
-      "Complete HR, payroll, QA & INR invoicing",
-      "Dedicated onboarding & workflow setup",
-      "Defined SLA & priority engineering help",
+      "Unlimited Projects, Sprints & Backlog Management",
+      "Employee Directory, Leave Management & Multi-Level Approvals",
+      "CRM (Clients & Proposals) & GST-Compliant Client Invoicing with Online Payment Links",
     ],
   },
 ];
 
 const pricingFaqs = [
   {
-    question: "Are Neojan prices billed in INR and inclusive of GST?",
+    question: "How are Neojan paid plans billed in INR and taxed under GST?",
     answer:
-      "All Neojan subscription plans are billed in Indian Rupees (INR / ₹) and are exclusive of 18% GST as applicable.",
+      "All paid plans are billed in Indian Rupees (INR / ₹), monthly or annually, with 18% GST applicable as per Indian tax rules, payable online via Razorpay (UPI, Cards, Net Banking, and Payment Links).",
   },
   {
-    question: "Which payment methods are accepted on Razorpay?",
+    question: "What happens if our team exceeds 15 users on the Neojan Growth Plan?",
     answer:
-      "Payments are processed online through Razorpay via UPI, Debit and Credit Cards, Net Banking, and official invoice Payment Links.",
+      "The Neojan Growth Plan includes up to 15 users at ₹2,499/month (+ 18% GST), and additional team members are billed at ₹199/additional user per month.",
   },
   {
-    question: "Can we cancel a Neojan SaaS subscription before the next renewal?",
+    question: "Can we cancel a paid Neojan plan or retainer before the next renewal?",
     answer:
-      "Yes. You can cancel anytime before your next renewal date; your workspace remains active through the end of the current paid billing cycle.",
+      "Yes. You can cancel anytime prior to your next billing renewal date; your workspace remains active through the end of the current paid period.",
   },
   {
-    question: "How is custom software development billed?",
+    question: "How is Custom Software Development scoped and billed?",
     answer:
-      "Custom software engagements start at ₹25,000 per engagement and are scoped in a written Statement of Work (SOW) with milestone payments via INR invoice links.",
+      "Custom software engagements are quoted individually per signed Statement of Work (Custom Quote per SOW), while ongoing QA Automation & Managed Support Retainers start at ₹30,000/month (+ 18% GST).",
   },
 ];
 
@@ -108,11 +91,11 @@ export default function PricingPage() {
             Transparent Pricing in INR
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Straightforward Indian Rupee (INR) plans for{" "}
+            Clear Indian Rupee (INR) plans for{" "}
             <Link href="/products/neojan" className="font-semibold text-sky-700 hover:underline">
               Neojan
             </Link>{" "}
-            and bespoke software engineering engagements from {companyData.tradeName}.
+            alongside QA automation retainers and bespoke software engineering from {companyData.tradeName}.
           </p>
         </div>
 
@@ -124,11 +107,12 @@ export default function PricingPage() {
             </div>
             <div className="space-y-1">
               <h2 className="text-base font-bold text-slate-900">
-                INR Billing, GST &amp; Online Payments via Razorpay
+                INR Billing, 18% GST &amp; Online Payments via Razorpay
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                All listed prices are in <strong>Indian Rupees (INR / ₹)</strong>, exclusive of applicable{" "}
-                <strong>18% GST</strong>, and payable online via <strong>Razorpay</strong> using UPI, Debit/Credit Cards, Net Banking, and official Payment Links.
+                All paid plans are billed in <strong>Indian Rupees (INR / ₹)</strong>, monthly or annually, with{" "}
+                <strong>18% GST</strong> applicable as per Indian tax rules, payable online via{" "}
+                <strong>Razorpay</strong> (UPI, Cards, Net Banking, and Payment Links).
               </p>
             </div>
           </div>
@@ -143,18 +127,18 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {/* Neojan 3-Tier SaaS Cards */}
+        {/* Neojan 2-Tier Live SaaS Plans */}
         <section aria-labelledby="neojan-pricing-heading" className="space-y-6">
           <div className="space-y-1.5">
             <h2 id="neojan-pricing-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Neojan — B2B SaaS Subscriptions
+              Neojan — Live B2B SaaS Plans
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
-              Live cloud software for project management, HR &amp; payroll operations, QA tracking, and client invoicing in INR.
+              Start free with up to 5 users or scale sprints, HR leave approvals, CRM, and GST-compliant INR client invoicing on Growth.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {neojanPlans.map((plan) => (
               <div
                 key={plan.name}
@@ -165,28 +149,30 @@ export default function PricingPage() {
                 }`}
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-xl font-bold text-slate-900">{plan.name}</h3>
-                    {plan.featured && (
-                      <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
-                        Most Popular
-                      </span>
-                    )}
+                    <span
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border ${
+                        plan.featured
+                          ? "bg-sky-50 text-sky-700 border-sky-200"
+                          : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                      }`}
+                    >
+                      {plan.tierBadge}
+                    </span>
                   </div>
 
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl font-extrabold text-slate-900">{plan.price}</span>
+                    <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">{plan.price}</span>
                     <span className="text-xs sm:text-sm font-medium text-slate-600">{plan.cadence}</span>
                   </div>
-                  <p className="text-[11px] font-medium text-slate-500">
-                    + 18% GST as applicable · Cancel anytime before next billing cycle
-                  </p>
+                  <p className="text-xs font-medium text-slate-600">{plan.subnote}</p>
 
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {plan.description}
                   </p>
 
-                  <ul className="space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
+                  <ul className="space-y-2.5 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
                     {plan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
                         <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
@@ -212,51 +198,105 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* Custom Software Development Card */}
-        <section
-          aria-labelledby="custom-dev-pricing-heading"
-          className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-700 uppercase tracking-wider">
-                <Code2 className="h-4 w-4" />
-                <span>Bespoke Client Engineering</span>
+        {/* QA Automation Retainer + Custom Software Development */}
+        <section aria-labelledby="engineering-pricing-heading" className="space-y-6">
+          <div className="space-y-1.5">
+            <h2 id="engineering-pricing-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Engineering Retainers &amp; Custom Software Development
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600">
+              Managed QA automation retainers and bespoke engineering engagements billed in INR via official milestone invoices.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* QA Automation & Managed Support Retainer */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-xs">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-700 uppercase tracking-wider">
+                  <Wrench className="h-4 w-4" />
+                  <span>Managed Engineering Retainer</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  QA Automation &amp; Managed Support Retainer
+                </h3>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Starting at ₹30,000
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium text-slate-600">/ month</span>
+                </div>
+                <p className="text-xs font-medium text-slate-500">
+                  + 18% GST as applicable · Monthly or annual billing via Razorpay
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Dedicated QA automation, regression coverage, and ongoing engineering support for growing teams.
+                </p>
+                <ul className="space-y-2.5 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>Automated end-to-end &amp; regression test suite maintenance</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>Security patching, dependency updates &amp; bug triage</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>Scheduled release QA verification &amp; SLA response</span>
+                  </li>
+                </ul>
               </div>
-              <h2 id="custom-dev-pricing-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-                Custom Software, Web &amp; Mobile Development
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Every custom web portal, React Native mobile app, legacy modernization, or SaaS build is scoped upfront in a written Statement of Work (SOW) with milestone schedules billed via official INR invoice payment links—and 100% source code ownership upon payment.
-              </p>
-              <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-700 pt-1">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-sky-700" /> Scoped per signed SOW
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-sky-700" /> Milestone billing via client invoice links
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-sky-700" /> 100% Client IP ownership
-                </span>
-              </div>
+
+              <Link
+                href="/contact?service=QA%20Automation%20%26%20Managed%20Support%20Retainer"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors group"
+              >
+                <span>Inquire About Retainer</span>
+                <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
 
-            <div className="lg:col-span-4 rounded-xl bg-slate-50 border border-slate-200 p-6 space-y-4">
-              <div>
-                <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                  Project Engagements
+            {/* Custom Software Development */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-xs">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-700 uppercase tracking-wider">
+                  <Code2 className="h-4 w-4" />
+                  <span>Bespoke Client Engineering</span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-                  Starting at ₹25,000
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
+                  Custom Software, Web &amp; Mobile Development
+                </h3>
+                <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Custom Quote per SOW
                 </div>
-                <div className="text-xs text-slate-600 mt-0.5">/ engagement (+ 18% GST)</div>
+                <p className="text-xs font-medium text-slate-500">
+                  Scoped upfront in writing · Milestone billing in INR (+ 18% GST)
+                </p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Every custom web portal, React Native mobile app, API integration, or legacy modernization is scoped in a written Statement of Work (SOW) with milestone schedules and 100% source code ownership upon payment.
+                </p>
+                <ul className="space-y-2.5 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700">
+                  <li className="flex items-start gap-2.5">
+                    <ShieldCheck className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>Architecture discovery &amp; itemized SOW milestone plan</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>Milestone invoices payable via Razorpay payment links</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
+                    <span>100% Client IP &amp; repository ownership</span>
+                  </li>
+                </ul>
               </div>
+
               <Link
                 href="/contact?service=Custom%20Software%20Development"
-                className="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold text-white bg-sky-700 hover:bg-sky-800 transition-colors group"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-lg text-sm font-semibold text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-300 transition-colors group"
               >
-                <span>Request an SOW &amp; Quote</span>
+                <span>Request Custom Quote</span>
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>

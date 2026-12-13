@@ -76,22 +76,15 @@ export const neojanSoftwareJsonLd: Record<string, unknown> = {
   offers: [
     {
       "@type": "Offer",
-      name: "Neojan Starter",
-      price: "1499",
+      name: "Neojan Starter Plan",
+      price: "0",
       priceCurrency: "INR",
       url: `${SITE_URL}/pricing`,
     },
     {
       "@type": "Offer",
-      name: "Neojan Growth",
-      price: "3999",
-      priceCurrency: "INR",
-      url: `${SITE_URL}/pricing`,
-    },
-    {
-      "@type": "Offer",
-      name: "Neojan Business",
-      price: "7999",
+      name: "Neojan Growth Plan",
+      price: "2499",
       priceCurrency: "INR",
       url: `${SITE_URL}/pricing`,
     },

@@ -179,7 +179,7 @@ export default async function CompareDetailPage({ params }: CompareDetailPagePro
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4">
             <h2 className="text-lg font-bold text-slate-900">Ready to Try Neojan in INR?</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Plans start at ₹1,499/month (+ 18% GST) for up to 10 users with project management, QA tracking, and client invoicing included.
+              Start free on Starter (₹0/month up to 5 users) or upgrade to Growth at ₹2,499/month (+ 18% GST, up to 15 users) for unlimited sprints, HR approvals, CRM, and GST INR invoicing.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link

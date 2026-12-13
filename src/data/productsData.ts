@@ -89,7 +89,7 @@ export const productsData: ProductItem[] = [
     highlights: [
       "Live B2B SaaS platform operated in-house by Dhruvi Software Solutions",
       "Combines project management, HR/payroll, QA tracking, and client invoicing in INR",
-      "Transparent monthly INR plans starting at ₹1,499/month (+ GST)",
+      "Free Starter plan (₹0/mo up to 5 users) and Growth plan at ₹2,499/mo (+ 18% GST)",
       "Accessible directly at www.neojan.com",
     ],
     externalUrl: "https://www.neojan.com",

@@ -22,7 +22,7 @@ const toolsFaqs = [
   {
     question: "Can we manage full sprint QA queues and client invoicing in one tool?",
     answer:
-      "Yes. Neojan unifies sprint tasks, QA bug severity tracking, HR/payroll operations, and INR client invoicing starting at ₹1,499/month.",
+      "Yes. Neojan includes a free Starter plan (₹0/month up to 5 users) and a Growth plan (₹2,499/month + 18% GST up to 15 users) uniting sprints, QA bugs, HR approvals, CRM, and GST INR invoicing.",
   },
 ];
 

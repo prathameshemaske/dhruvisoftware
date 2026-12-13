@@ -40,7 +40,7 @@ export const compareData: CompareEntry[] = [
     comparisonRows: [
       {
         feature: "Pricing Model & Currency",
-        neojan: "Flat INR plans (₹1,499 – ₹7,999+/month + 18% GST) via Razorpay (UPI, Cards, Net Banking)",
+        neojan: "Starter ₹0/month (up to 5 users); Growth ₹2,499/month (up to 15 users, ₹199/extra user + 18% GST) via Razorpay",
         competitor: "Per-user USD pricing; costs scale directly per seat plus separate Marketplace add-on fees",
       },
       {
@@ -50,12 +50,12 @@ export const compareData: CompareEntry[] = [
       },
       {
         feature: "QA & Bug Tracking",
-        neojan: "Built-in severity queues, sprint backlogs, and QA bug triage out of the box",
+        neojan: "Built-in bug tracking on Starter, plus unlimited sprints & backlog management on Growth",
         competitor: "Highly configurable issue workflows and custom fields (often requires admin setup)",
       },
       {
         feature: "HRMS, Leave & Payroll",
-        neojan: "Included natively in Neojan Growth & Business plans (employee directory, attendance, payroll)",
+        neojan: "Time & basic attendance logs on Starter; full employee directory & multi-level leave approvals on Growth",
         competitor: "Not included; requires separate HR and payroll software tools",
       },
       {
@@ -80,24 +80,24 @@ export const compareData: CompareEntry[] = [
     ],
     faqs: [
       {
-        question: "How does Neojan pricing compare to Jira for a 10–35 person team?",
+        question: "How does Neojan pricing compare to Jira for a 5–15 person team?",
         answer:
-          "Neojan Starter is ₹1,499/month (+ 18% GST) for up to 10 users, and Neojan Growth is ₹3,999/month (+ 18% GST) for up to 35 users—billed cleanly in INR without USD forex fluctuations.",
+          "Neojan Starter is free (₹0/month) for up to 5 users, and Neojan Growth is ₹2,499/month (+ 18% GST) for up to 15 users (₹199 per additional user)—billed cleanly in INR without USD forex fluctuations.",
       },
       {
         question: "Does Neojan include bug tracking and QA workflows without plugins?",
         answer:
-          "Yes. QA issue queues, severity tagging, sprint tasks, and assignment ownership are built directly into every Neojan tier.",
+          "Yes. Basic bug tracking is included in the free Starter plan, and Growth unlocks unlimited sprints, backlog management, and approval workflows.",
       },
       {
-        question: "Can we also manage payroll and client invoicing inside Neojan?",
+        question: "Can we also manage CRM proposals and client invoicing inside Neojan?",
         answer:
-          "Yes. Neojan Growth and Business include HR/attendance and payroll modules alongside INR client invoicing, eliminating multiple separate subscriptions.",
+          "Yes. Neojan Growth includes employee directory, leave approvals, CRM (clients & proposals), and GST-compliant client invoicing with online payment links.",
       },
       {
         question: "How can we pay for Neojan subscriptions in India?",
         answer:
-          "Plans are payable in INR via Razorpay supporting UPI, Debit/Credit Cards, Net Banking, and official invoice Payment Links.",
+          "Paid plans are payable monthly or annually in INR via Razorpay supporting UPI, Debit/Credit Cards, Net Banking, and Payment Links.",
       },
     ],
   },
@@ -134,7 +134,7 @@ export const compareData: CompareEntry[] = [
       },
       {
         feature: "Pricing Structure",
-        neojan: "Flat tier buckets (up to 10 or 35 users from ₹1,499/month + GST)",
+        neojan: "Free Starter (₹0/mo, up to 5 users) & Growth (₹2,499/mo, up to 15 users + ₹199/extra user + 18% GST)",
         competitor: "Per-user pricing per individual app or Zoho One bundle",
       },
     ],
@@ -160,7 +160,7 @@ export const compareData: CompareEntry[] = [
       {
         question: "How many users are covered under Neojan tiers?",
         answer:
-          "Starter supports up to 10 users (₹1,499/month), Growth supports up to 35 users (₹3,999/month), and Business supports custom user counts starting at ₹7,999/month.",
+          "Starter is free (₹0/month) for up to 5 users and 2 active projects. Growth is ₹2,499/month (+ 18% GST) for up to 15 users, with additional users billed at ₹199/user.",
       },
       {
         question: "Is Neojan live right now or still in beta?",
@@ -182,7 +182,7 @@ export const compareData: CompareEntry[] = [
     comparisonRows: [
       {
         feature: "Billing Currency & Payment Methods",
-        neojan: "INR billing (₹1,499/mo+ + GST) payable via Razorpay (UPI, Cards, Net Banking)",
+        neojan: "INR billing (Starter ₹0/mo; Growth ₹2,499/mo + 18% GST) via Razorpay (UPI, Cards, Net Banking)",
         competitor: "Per-member USD pricing billed via international cards",
       },
       {
@@ -221,9 +221,9 @@ export const compareData: CompareEntry[] = [
           "Neojan ships with dedicated modules for project delivery, QA bug triage, employee attendance/payroll, and INR invoicing ready on day one—without building custom templates from scratch.",
       },
       {
-        question: "Are there per-seat USD surprises when scaling from 12 to 30 users?",
+        question: "Are there per-seat USD surprises when scaling up to 15 users?",
         answer:
-          "No. Neojan Growth covers up to 35 users at a flat ₹3,999/month (+ 18% GST), making headcount budgeting straightforward.",
+          "No. Neojan Growth covers up to 15 users at a flat ₹2,499/month (+ 18% GST), with extra seats priced predictably in Rupees at ₹199/user.",
       },
       {
         question: "Does Neojan replace standalone bug trackers and spreadsheet invoicing?",
@@ -250,8 +250,8 @@ export const compareData: CompareEntry[] = [
     comparisonRows: [
       {
         feature: "Neojan",
-        neojan: "₹1,499 – ₹7,999+/mo (INR + 18% GST via Razorpay)",
-        competitor: "All-in-one Projects, QA, HR/Payroll & INR Invoicing",
+        neojan: "Starter ₹0/mo (5 users); Growth ₹2,499/mo (15 users + 18% GST via Razorpay)",
+        competitor: "All-in-one Projects, QA, HR Approvals, CRM & GST INR Invoicing",
       },
       {
         feature: "Zoho Sprints",
@@ -278,7 +278,7 @@ export const compareData: CompareEntry[] = [
       {
         name: "1. Neojan — Best All-in-One INR Platform for Agencies & SMEs",
         positioning:
-          "Built and operated in Mumbai by Dhruvi Software Solutions, Neojan brings sprint/QA tracking, team HR/payroll, and INR client invoicing together under flat Rupee plans (Starter ₹1,499/mo, Growth ₹3,999/mo, Business ₹7,999+/mo).",
+          "Built and operated in Mumbai by Dhruvi Software Solutions, Neojan brings project/QA tracking, HR attendance & leave approvals, CRM proposals, and GST INR client invoicing together (Starter ₹0/mo up to 5 users; Growth ₹2,499/mo up to 15 users, ₹199/extra user).",
         bestFor: "Indian software agencies, IT consultancies, and growing product teams wanting one GST-compliant INR subscription.",
         billingNote: "INR + 18% GST via Razorpay (UPI, Cards, Net Banking, Payment Links)",
       },
@@ -322,22 +322,22 @@ export const compareData: CompareEntry[] = [
       {
         question: "Which Jira alternative supports native INR billing and Razorpay in India?",
         answer:
-          "Neojan offers flat INR pricing tiers starting at ₹1,499/month (+ 18% GST) with UPI, Card, Net Banking, and Payment Link support via Razorpay.",
+          "Neojan offers a free Starter Plan (₹0/month for up to 5 users) and a Growth Plan at ₹2,499/month (+ 18% GST for up to 15 users, ₹199/additional user) with UPI, Card, Net Banking, and Payment Link support via Razorpay.",
       },
       {
         question: "Can Neojan replace both Jira and separate invoicing/HR spreadsheets?",
         answer:
-          "Yes. Neojan combines task and QA bug tracking with employee HR/payroll workflows and client invoicing in INR inside one platform.",
+          "Yes. Neojan combines task and QA bug tracking with employee directory/leave approvals, CRM proposals, and GST-compliant client invoicing in INR inside one platform.",
       },
       {
         question: "Is a credit card required to get started with Neojan?",
         answer:
-          "No. INR subscriptions can be paid via UPI, Net Banking, Debit/Credit Cards, or official Razorpay Payment Links.",
+          "No. You can begin on the free Starter Plan (₹0/month) and pay for Growth via UPI, Net Banking, Debit/Credit Cards, or official Razorpay Payment Links.",
       },
       {
-        question: "What if our company needs custom ERP/API integrations alongside Neojan?",
+        question: "What if our company needs QA retainers or custom software integrations alongside Neojan?",
         answer:
-          "Dhruvi Software Solutions also provides custom software development and API integrations scoped transparently in INR starting at ₹25,000 per engagement.",
+          "Dhruvi Software Solutions also provides QA Automation & Managed Support Retainers starting at ₹30,000/month (+ 18% GST) and bespoke custom software development scoped via Custom Quote per SOW.",
       },
     ],
   },
